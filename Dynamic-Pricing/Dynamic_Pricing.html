@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>A Dynamic Pricing Primer — Consumer Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette inspired by civic-industrial policy primers */
+      --background: #f6f5f0;
+      --surface-container-low: #ffffff;
+      --surface-container: #eceae2;
+      --surface-container-high: #e1ded3;
+
+      /* Ink */
+      --on-surface: #182026;
+      --on-surface-variant: #4a5560;
+
+      /* Rules & Borders */
+      --outline: #182026;
+      --outline-variant: #cdd2cc;
+
+      /* Accents */
+      --primary: #1b4965;
+      --on-primary: #ffffff;
+      --primary-container: #dde8ef;
+      --on-primary-container: #123449;
+      --secondary: #a84220;
+      --on-secondary: #ffffff;
+      --secondary-container: #f7e4dc;
+      --on-secondary-container: #6d260f;
+      --tertiary: #73510d;
+      --tertiary-container: #f6ebd1;
+
+      /* Semantic */
+      --positive: #1f6647;
+      --positive-container: #dff0e8;
+      --warning: #8f5306;
+      --warning-container: #faecd6;
+      --error: #a62626;
+      --error-container: #fae2e2;
+      --focus: #1b4965;
+
+      /* Data Series */
+      --data-1: #1b4965;
+      --data-2: #a84220;
+      --data-3: #1f6647;
+      --data-4: #73510d;
+      --data-context: #9aa3ab;
+
+      /* Fonts */
+      --font-headline: 'Poppins', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.45rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Shape: Flat vector, diagonally opposite rounded corners + 90deg corners */
+      --modular-radius: 1.5rem 0 1.5rem 0;
+      --modular-radius-alt: 0 1.5rem 0 1.5rem;
+      --modular-radius-sm: 0.875rem 0 0.875rem 0;
+      --rounded-pill: 9999px;
+
+      /* Effects: Zero drop shadows, crisp 1px hairlines */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Ring */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Fixed Reading Progress Bar (outside header) */
+    .reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container);
+      z-index: 50;
+    }
+    .reading-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-micro) var(--ease-out);
+    }
+
+    /* Tracked-out uppercase micro-labels */
+    .micro-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: inline-block;
+    }
+    .micro-label--primary { color: var(--primary); }
+    .micro-label--secondary { color: var(--secondary); }
+    .micro-label--positive { color: var(--positive); }
+
+    /* Top Attribution Banner & Masthead */
+    .primer-header {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--modular-radius);
+      padding: var(--space-xl);
+      box-shadow: var(--elevation);
+    }
+    .attribution-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--hairline-strong);
+    }
+    .attribution-text {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .author-ref {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    .ref-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .ref-pill-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+      max-width: 20ch;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+      font-weight: 400;
+      line-height: 1.55;
+    }
+
+    /* Section Jump Navigator + Progress Indicator */
+    .primer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .nav-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Key Stat Trio */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .stat-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--modular-radius);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+    .stat-card:nth-child(even) {
+      border-radius: var(--modular-radius-alt);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.85rem, 1.4rem + 1.2vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--primary);
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-card:nth-child(2) .stat-value { color: var(--secondary); }
+    .stat-card:nth-child(3) .stat-value { color: var(--positive); }
+    .stat-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Major Sections */
+    .primer-section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-strong);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: var(--space-xs) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .prose-lead {
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+      color: var(--on-surface);
+    }
+    .prose-note {
+      max-width: 65ch;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96875rem;
+    }
+
+    /* Modular Containers (Diagonal Rounded Corners, 1px Hairline, Flat) */
+    .modular-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--modular-radius);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+    .modular-box--alt {
+      border-radius: var(--modular-radius-alt);
+    }
+    .modular-box--sand {
+      background: var(--surface-container);
+    }
+    .modular-box--accent {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Two-column asymmetric grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Click-and-Reveal Cards */
+    .reveal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .reveal-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--modular-radius);
+      padding: var(--space-lg);
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      box-shadow: var(--elevation);
+      font-family: inherit;
+      color: inherit;
+    }
+    .reveal-card:nth-child(even) {
+      border-radius: var(--modular-radius-alt);
+    }
+    .reveal-card:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .reveal-card[aria-expanded="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .reveal-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .reveal-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .reveal-toggle-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .reveal-card[aria-expanded="true"] .reveal-toggle-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .reveal-prompt {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .reveal-body {
+      display: none;
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+      border-top: var(--hairline);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .reveal-card[aria-expanded="true"] .reveal-body {
+      display: block;
+    }
+    .reveal-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Capsule Pill Tabs */
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pill-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-tab:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .pill-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pill-tab--secondary[aria-selected="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Tab Panels & Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    .tab-panel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    @container (min-width: 640px) {
+      .tab-panel-grid {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Meta Tag Chips */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .tag-chip--warn {
+      background: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+    .tag-chip--pos {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .tag-chip--err {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Interactive Tables */
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .select-field, .input-field {
+      min-height: 44px;
+      padding: 0 var(--space-lg) 0 var(--space-md);
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--modular-radius);
+      background: var(--surface-container-low);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--background);
+      white-space: nowrap;
+    }
+    .data-table th button.sort-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 32px;
+    }
+    .data-table th button.sort-btn:hover {
+      color: var(--primary);
+    }
+    .data-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .data-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .data-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .data-table tbody tr.is-selected {
+      background: var(--primary-container);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+    .row-inspector {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--modular-radius-alt);
+    }
+
+    /* Inline SVG Visual Chart Panel */
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--modular-radius-alt);
+      padding: var(--space-lg);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .chart-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+    .svg-frame {
+      width: 100%;
+      min-height: 210px;
+      display: block;
+    }
+
+    /* Action Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      box-shadow: var(--elevation);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Quiz Horizontal Slider */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--modular-radius);
+      padding: var(--space-xl);
+      box-shadow: var(--elevation);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+    .quiz-progress-pips {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .quiz-pip {
+      width: 28px;
+      height: 8px;
+      border-radius: var(--rounded-pill);
+      background: var(--surface-container);
+      border: var(--hairline);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-pip.is-current {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .quiz-pip.is-correct {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+    .quiz-pip.is-wrong {
+      background: var(--error);
+      border-color: var(--error);
+    }
+    .quiz-score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded-pill);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+    .quiz-track {
+      display: flex;
+      width: 100%;
+      transition: transform var(--dur-long) var(--ease-in-out);
+    }
+    .quiz-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      padding-right: 2px;
+    }
+    .quiz-question-text {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: var(--space-xs) 0 var(--space-lg);
+      color: var(--on-surface);
+      max-width: 60ch;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--modular-radius-sm);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-option:disabled {
+      cursor: default;
+    }
+    .quiz-option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-pill);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .quiz-option.is-chosen-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-option.is-chosen-correct .quiz-option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .quiz-option.is-chosen-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .quiz-option.is-chosen-wrong .quiz-option-letter {
+      background: var(--error);
+      color: var(--on-primary);
+      border-color: var(--error);
+    }
+    .quiz-option.is-revealed-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .quiz-feedback {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--modular-radius-alt);
+      border: var(--hairline);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback--correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-feedback--wrong {
+      background: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--on-surface);
+    }
+    .quiz-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Further Information Bibliography */
+    .source-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .source-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--modular-radius-sm);
+    }
+    .source-item:nth-child(even) {
+      border-radius: 0 0.875rem 0 0.875rem;
+    }
+    .source-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 72ch;
+    }
+    .source-title {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .source-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .source-url {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--primary);
+      word-break: break-all;
+    }
+
+    /* Footer */
+    .primer-footer {
+      padding: var(--space-lg) 0 var(--space-2xl);
+      border-top: var(--hairline-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .primer-header, .quiz-shell, .modular-box {
+        padding: var(--space-md);
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+
+  <div class="page-grid">
+    <!-- Top Header & Attribution -->
+    <header class="primer-header" id="top">
+      <div class="attribution-bar">
+        <p class="attribution-text">
+          A Dynamic Pricing Primer prepared by <span class="author-ref">David Passmore</span> for The Battle of Homestead Foundation/
+        </p>
+        <button type="button" class="ref-pill-btn" id="copy-author-btn" onclick="copyReferenceText(this, `davidpassmore.net`)">
+          <span>davidpassmore.net</span>
+          <span aria-hidden="true">· Copy address</span>
+        </button>
+      </div>
+
+      <span class="micro-label micro-label--secondary">Consumer Economics Primer · Market Transparency &amp; Buyer Literacy</span>
+      <h1 class="hero-title">Why Does the Same Item Cost More at 6:00 PM?</h1>
+      <p class="hero-lede">
+        For nearly a century after adhesive price stickers arrived in the 1930s, a tag on a shelf acted like a handshake: one posted price for every shopper. Today, automated algorithms and digital shelf labels adjust prices continuously across travel, retail, rideshares, and entertainment. This primer explains how dynamic pricing works, where it crosses into surveillance and algorithmic coordination, and how adult consumers can protect their wallets.
+      </p>
+
+      <nav class="primer-nav" aria-label="Primer sections">
+        <a href="#sec-definition" class="nav-pill is-active" data-section="sec-definition">01 · Definition &amp; Models</a>
+        <a href="#sec-examples" class="nav-pill" data-section="sec-examples">02 · Everyday Sectors</a>
+        <a href="#sec-risks" class="nav-pill" data-section="sec-risks">03 · Risks &amp; Laws</a>
+        <a href="#sec-protections" class="nav-pill" data-section="sec-protections">04 · Benefits &amp; Defenses</a>
+        <a href="#sec-quiz" class="nav-pill" data-section="sec-quiz">05 · Consumer Quiz</a>
+        <a href="#sec-sources" class="nav-pill" data-section="sec-sources">For Further Information</a>
+      </nav>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="micro-label">Pricing Cadence</span>
+          <div class="stat-value">75%</div>
+          <p class="stat-desc">Of retailers surveyed on Quicklizard reported increasing how often they update prices over the past year (WSJ Price Index).</p>
+        </div>
+        <div class="stat-card">
+          <span class="micro-label">Digital Shelf Speed</span>
+          <div class="stat-value">6× / min</div>
+          <p class="stat-desc">Rate at which electronic grocery price tags can change item prices, with Kroger piloting and Walmart expanding labels nationwide through 2026.</p>
+        </div>
+        <div class="stat-card">
+          <span class="micro-label">Algorithmic Stalemate</span>
+          <div class="stat-value">+15%</div>
+          <p class="stat-desc">Higher prices charged by German gas stations after adopting automated competitor-monitoring pricing algorithms (NYT Opinion).</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: DEFINITION, SYNONYMS & MODELS -->
+    <section class="primer-section" id="sec-definition" aria-labelledby="h-definition">
+      <div class="section-header">
+        <div>
+          <span class="micro-label micro-label--primary">Section 01 · Core Concepts</span>
+          <h2 class="section-title" id="h-definition">Dynamic Pricing Replaces Fixed Tags With Real-Time Market Rules</h2>
+        </div>
+        <span class="micro-label" id="synonym-progress">0 of 5 terms explored</span>
+      </div>
+
+      <p class="prose-lead">
+        <strong>Dynamic pricing</strong> is a revenue-management strategy in which businesses set flexible prices for goods or services that update frequently—or in real time—based on shifting market conditions such as customer demand, remaining inventory, time of day, competitor prices, and input costs. Unlike traditional <strong>cost-plus pricing</strong> (calculating production cost plus a fixed markup, still used by roughly 74% of U.S. businesses), dynamic pricing asks what the market will bear at a specific moment.
+      </p>
+
+      <div class="reveal-status-row">
+        <div>
+          <span class="micro-label micro-label--secondary">Click-and-Reveal Glossary</span>
+          <p class="prose-note" style="margin-bottom:0;">Select each card to reveal how common industry synonyms differ—and where consumer-tracking tactics diverge.</p>
+        </div>
+        <button type="button" class="btn btn--secondary" id="toggle-all-synonyms" onclick="toggleAllGlossary()">Reveal all terms</button>
+      </div>
+
+      <div class="reveal-grid" id="synonym-grid">
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'synonym')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">Surge Pricing</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal definition &amp; distinction</p>
+          <div class="reveal-body">
+            One specific branch of dynamic pricing that responds to short-term demand spikes in near real time—most famously rideshare apps multiplying fares when requests outnumber nearby drivers. Not all dynamic pricing is surge pricing; dynamic models also lower prices to clear excess stock.
+          </div>
+        </button>
+
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'synonym')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">Demand Pricing</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal definition &amp; distinction</p>
+          <div class="reveal-body">
+            Widely used in hotels and airlines, demand pricing raises rates when buyers compete for limited capacity (holiday travel, conventions) and lowers prices when demand softens to fill rooms or seats that would otherwise go unsold.
+          </div>
+        </button>
+
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'synonym')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">Time-Based Pricing</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal definition &amp; distinction</p>
+          <div class="reveal-body">
+            Prices follow the clock or calendar: peak vs. off-peak electric utility rates, rush-hour transit fares, weekend hotel surcharges, early-bird event tickets, and happy-hour menus. Customers generally accept it when schedules are posted clearly.
+          </div>
+        </button>
+
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'synonym')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">Variable Pricing</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal definition &amp; distinction</p>
+          <div class="reveal-body">
+            A broad synonym (used by business guides such as Intuit) describing any price structure that varies by season, location, channel, or customer tier instead of holding one uniform sticker price.
+          </div>
+        </button>
+
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'synonym')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">Real-Time &amp; Algorithmic Pricing</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal definition &amp; distinction</p>
+          <div class="reveal-body">
+            Software-driven price automation that ingests sales velocity, competitor scrapes, inventory feeds, and weather or traffic signals to recalculate prices hourly, by the minute, or millions of times per day. Distinct from <strong>surveillance pricing</strong>, which targets an individual buyer's personal data.
+          </div>
+        </button>
+      </div>
+
+      <!-- Interactive 5-Model Capsule Pill Explorer -->
+      <div style="margin-top: var(--space-xl);">
+        <span class="micro-label micro-label--primary">Interactive Mechanism Explorer</span>
+        <h3 class="section-title" style="font-size: 1.45rem; margin-bottom: var(--space-sm);">Five Ways Algorithms Decide What You Pay</h3>
+        <p class="prose-note">Choose a pricing model below to inspect what signals trigger price changes and how it shows up on a receipt or checkout screen.</p>
+
+        <div class="pill-tabs" role="tablist" aria-label="Dynamic pricing models">
+          <button type="button" class="pill-tab" role="tab" aria-selected="true" onclick="selectModelTab('demand', this)">Demand-Based</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="selectModelTab('time', this)">Time-Based</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="selectModelTab('inventory', this)">Inventory-Based</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="selectModelTab('competitor', this)">Competition-Based</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="selectModelTab('segmented', this)">Segmented / Personalized</button>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="modular-box" id="model-detail-panel" role="tabpanel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PRACTICAL REAL-WORLD EXAMPLES -->
+    <section class="primer-section" id="sec-examples" aria-labelledby="h-examples">
+      <div class="section-header">
+        <div>
+          <span class="micro-label micro-label--primary">Section 02 · Everyday Markets</span>
+          <h2 class="section-title" id="h-examples">How Dynamic Pricing Operates Across Four Consumer Sectors</h2>
+        </div>
+      </div>
+
+      <p class="prose-lead">
+        Dynamic pricing began in industries with fixed, perishable capacity—an empty airline seat or hotel room after departure is revenue lost forever. Today, the same algorithmic logic governs grocery aisles, e-commerce carts, concert queues, and city street corners.
+      </p>
+
+      <!-- Capsule Pill Tabs for the 4 Required Sectors -->
+      <div class="pill-tabs" role="tablist" aria-label="Consumer sectors">
+        <button type="button" class="pill-tab pill-tab--secondary" role="tab" aria-selected="true" onclick="selectSectorTab('travel', this)">Travel &amp; Hospitality</button>
+        <button type="button" class="pill-tab pill-tab--secondary" role="tab" aria-selected="false" onclick="selectSectorTab('retail', this)">Retail &amp; Groceries</button>
+        <button type="button" class="pill-tab pill-tab--secondary" role="tab" aria-selected="false" onclick="selectSectorTab('rideshare', this)">Rideshare &amp; Mobility</button>
+        <button type="button" class="pill-tab pill-tab--secondary" role="tab" aria-selected="false" onclick="selectSectorTab('entertainment', this)">Entertainment &amp; Dining</button>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="modular-box modular-box--alt" id="sector-detail-panel" role="tabpanel">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Visual Data Comparison: Real-World Price Swings from Sources -->
+      <div class="split-grid" style="margin-top: var(--space-xl);">
+        <div class="chart-card">
+          <span class="micro-label micro-label--secondary">Observed Price Movements (WSJ Price Index)</span>
+          <h3 class="chart-title">Two Real-World Swings: A Same-Day Ride vs. Detergent</h3>
+          <p class="chart-sub">Rideshare fares climb sharply during rush hour, while online retail bots cut prices intraday to match rivals.</p>
+          <svg class="svg-frame" viewBox="0 0 560 230" role="img" aria-label="Comparison chart of New York City rideshare fare rising from $17 at 3 PM to $24 at 6 PM, and Amazon Tide Pods dropping from $21.49 in the morning to $21.24 at noon and $19.99 by evening.">
+            <!-- Gridlines -->
+            <line x1="60" y1="30" x2="530" y2="30" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="60" y1="80" x2="530" y2="80" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="60" y1="130" x2="530" y2="130" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="60" y1="180" x2="530" y2="180" stroke="var(--outline)" stroke-width="1.5" />
+
+            <!-- Y-axis labels ($15 to $25 scale: y = 180 - (price - 15) * 15) -->
+            <text x="50" y="34" text-anchor="end" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">$25</text>
+            <text x="50" y="84" text-anchor="end" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">$21.67</text>
+            <text x="50" y="134" text-anchor="end" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">$18.33</text>
+            <text x="50" y="184" text-anchor="end" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">$15</text>
+
+            <!-- Series 1: NYC Rideshare ($17 at 3 PM -> $24 at 6 PM) -->
+            <polyline points="110,150 470,45" fill="none" stroke="var(--data-2)" stroke-width="3" stroke-linecap="round" />
+            <circle cx="110" cy="150" r="5" fill="var(--data-2)" />
+            <circle cx="470" cy="45" r="5" fill="var(--data-2)" />
+            <text x="110" y="170" text-anchor="middle" fill="var(--data-2)" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">NYC Ride 3 PM: $17</text>
+            <text x="455" y="32" text-anchor="end" fill="var(--data-2)" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">NYC Ride 6 PM: $24 (+41%)</text>
+
+            <!-- Series 2: Tide Pods on Amazon ($21.49 AM -> $21.24 Noon -> $19.99 PM) -->
+            <polyline points="110,82.6 290,86.4 470,105.1" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="110" cy="82.6" r="5" fill="var(--data-1)" />
+            <circle cx="290" cy="86.4" r="5" fill="var(--data-1)" />
+            <circle cx="470" cy="105.1" r="5" fill="var(--data-1)" />
+            <text x="110" y="68" text-anchor="start" fill="var(--data-1)" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">Morning: $21.49</text>
+            <text x="290" y="72" text-anchor="middle" fill="var(--data-1)" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="11">Noon: $21.24</text>
+            <text x="470" y="126" text-anchor="end" fill="var(--data-1)" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12">Evening: $19.99 (−7%)</text>
+
+            <!-- X-axis labels -->
+            <text x="110" y="205" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Off-Peak / Morning</text>
+            <text x="290" y="205" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Midday</text>
+            <text x="470" y="205" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Rush Hour / Evening</text>
+          </svg>
+        </div>
+
+        <div class="modular-box">
+          <span class="micro-label micro-label--primary">When Prices Stay Fixed</span>
+          <h3 class="chart-title">Not Every Shelf Item Moves</h3>
+          <p class="prose-note">
+            Even in stores equipped with dynamic pricing software and electronic shelf labels, certain categories remain largely fixed because manufacturers enforce uniform pricing rules (WSJ Price Index):
+          </p>
+          <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs); font-size: 0.9375rem;">
+            <li><strong>Branded Denim &amp; Jeans</strong> with manufacturer-set pricing</li>
+            <li><strong>Athletic Sneakers &amp; Apparel</strong> under brand price controls</li>
+            <li><strong>Prestige Cosmetics</strong> where brands restrict retail discounting</li>
+          </ul>
+          <p class="prose-note" style="margin-top: var(--space-md); margin-bottom: 0;">
+            Beyond those exceptions, dynamic pricing can apply across virtually any retail SKU—and major platforms like Amazon adjust prices more than <strong>2.5 million times a day</strong> (Stripe / Quartz).
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Sector Comparison Table -->
+      <div style="margin-top: var(--space-xl);">
+        <div class="table-controls">
+          <div>
+            <span class="micro-label micro-label--primary">Interactive Case Ledger</span>
+            <h3 class="section-title" style="font-size: 1.35rem; margin-bottom: 0;">Real-World Examples &amp; Consumer Impact</h3>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="example-sector-filter">Filter by Sector</label>
+            <select class="select-field" id="example-sector-filter" onchange="renderExampleTable()">
+              <option value="all">All Sectors (8 cases)</option>
+              <option value="Travel">Travel</option>
+              <option value="Retail">Retail</option>
+              <option value="Rideshare">Rideshare</option>
+              <option value="Entertainment">Entertainment</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" aria-label="Real-world dynamic pricing cases">
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn" onclick="sortExampleTable('sector')">Sector ↕</button></th>
+                <th><button type="button" class="sort-btn" onclick="sortExampleTable('company')">Company / Case ↕</button></th>
+                <th><button type="button" class="sort-btn" onclick="sortExampleTable('mechanism')">Primary Mechanism ↕</button></th>
+                <th>Observed Price / Margin Signal</th>
+              </tr>
+            </thead>
+            <tbody id="example-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="row-inspector" id="example-row-inspector" aria-live="polite">
+          Select any row above to inspect the full consumer takeaway and source context.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CONTROVERSIES, RISKS & REGULATORY ACTIONS -->
+    <section class="primer-section" id="sec-risks" aria-labelledby="h-risks">
+      <div class="section-header">
+        <div>
+          <span class="micro-label micro-label--secondary">Section 03 · Risks &amp; Public Policy</span>
+          <h2 class="section-title" id="h-risks">Three Friction Points: Data Privacy, Surge Backlash &amp; Algorithmic Coordination</h2>
+        </div>
+      </div>
+
+      <p class="prose-lead">
+        When prices reflect broad, transparent shifts in supply and demand, shoppers often accept them. Public backlash—and new laws—erupt when algorithms exploit personal data, hike prices during emergencies, or quietly coordinate higher prices across competitors.
+      </p>
+
+      <div class="reveal-grid">
+        <div class="modular-box">
+          <span class="micro-label micro-label--secondary">01 · Data Privacy &amp; Surveillance Pricing</span>
+          <h3 class="reveal-card-title" style="margin: var(--space-xs) 0 var(--space-sm);">When the Algorithm Studies You</h3>
+          <p style="margin: 0; font-size: 0.9375rem;">
+            Brookings Senior Fellow Darrell M. West warns of a <strong>one-sided bargaining situation</strong>—like a digital "Turkish bazaar"—where sellers track browsing history, location, and urgency to estimate maximum willingness to pay. Instacart ended price-testing experiments after a study found shoppers buying identical groceries at the same time paid different prices. With agentic AI, analysts warn algorithms could hike prices on urgent housing, medication, or essentials.
+          </p>
+        </div>
+
+        <div class="modular-box modular-box--alt">
+          <span class="micro-label micro-label--secondary">02 · Surge Pricing &amp; Perceived Gouging</span>
+          <h3 class="reveal-card-title" style="margin: var(--space-xs) 0 var(--space-sm);">Opaque Spikes Break Customer Trust</h3>
+          <p style="margin: 0; font-size: 0.9375rem;">
+            Surge pricing draws intense criticism when buyers lack alternatives—such as rideshares during Hurricane Sandy or the Sydney café siege, or Ticketmaster's $4,000–$5,000 Bruce Springsteen seats. Earlier cautionary tales include Coca-Cola's 1999 proposal for hot-weather vending machines and Wendy's 2024 digital menu board announcement, where the public read "dynamic pricing" as surge-priced burgers.
+          </p>
+        </div>
+
+        <div class="modular-box">
+          <span class="micro-label micro-label--secondary">03 · Automated Price Coordination</span>
+          <h3 class="reveal-card-title" style="margin: var(--space-xs) 0 var(--space-sm);">Collusion Without a Smoke-Filled Room</h3>
+          <p style="margin: 0; font-size: 0.9375rem;">
+            Rivals sharing the same pricing software can inflate costs across a market—leading the U.S. Justice Department to sue and settle with RealPage over rental housing pricing. Yet even when competitors run <em>different</em> algorithms, rapid mutual price-matching creates a stalemate: neither side cuts prices because the other matches instantly. A German study found gas stations using algorithms charged <strong>15% higher prices</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Regulatory & Enforcement Table -->
+      <div style="margin-top: var(--space-xl);">
+        <div class="table-controls">
+          <div>
+            <span class="micro-label micro-label--primary">Regulatory Tracker</span>
+            <h3 class="section-title" style="font-size: 1.35rem; margin-bottom: 0;">How Lawmakers &amp; Enforcers Are Responding</h3>
+          </div>
+          <div class="pill-tabs" role="tablist" aria-label="Filter regulations by jurisdiction" style="margin-bottom:0;">
+            <button type="button" class="pill-tab" role="tab" aria-selected="true" onclick="filterRegTable('all', this)">All Jurisdictions</button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="filterRegTable('US', this)">United States</button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" onclick="filterRegTable('Europe', this)">EU &amp; UK</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" aria-label="Regulatory actions on dynamic pricing">
+            <thead>
+              <tr>
+                <th>Jurisdiction</th>
+                <th>Measure / Action</th>
+                <th>What It Requires or Bans</th>
+                <th>Penalty / Scope &amp; Caveats</th>
+              </tr>
+            </thead>
+            <tbody id="reg-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONSUMER BENEFITS & PROTECTIONS -->
+    <section class="primer-section" id="sec-protections" aria-labelledby="h-protections">
+      <div class="section-header">
+        <div>
+          <span class="micro-label micro-label--positive">Section 04 · Consumer Takeaways</span>
+          <h2 class="section-title" id="h-protections">When Dynamic Pricing Helps Shoppers—and Six Ways to Protect Yourself</h2>
+        </div>
+        <span class="micro-label" id="defense-progress">0 of 6 defenses checked</span>
+      </div>
+
+      <p class="prose-lead">
+        Economists note that dynamic pricing is not automatically harmful: when prices move transparently in response to real supply and demand rather than personal tracking, flexible rates can lower costs for budget-conscious buyers and prevent shelves from emptying.
+      </p>
+
+      <div class="modular-box modular-box--sand" style="margin-bottom: var(--space-xl);">
+        <span class="micro-label micro-label--positive">Potential Consumer Upsides</span>
+        <div class="stat-grid" style="margin-top: var(--space-sm);">
+          <div>
+            <h3 class="reveal-card-title" style="font-size: 1rem;">Early-Bird &amp; Off-Peak Savings</h3>
+            <p class="stat-desc">A 2022 <em>Econometrica</em> study found airline dynamic pricing improved welfare for early-booking leisure travelers (who paid less) relative to uniform pricing, while utilities offer lower night rates to ease peak grid load.</p>
+          </div>
+          <div>
+            <h3 class="reveal-card-title" style="font-size: 1rem;">Perishable Clearance Discounts</h3>
+            <p class="stat-desc">Dynamic markdown engines at specialty grocers cut perishable food waste by <strong>21%</strong> in year one—turning near-expiration produce into steep consumer discounts rather than landfill waste.</p>
+          </div>
+          <div>
+            <h3 class="reveal-card-title" style="font-size: 1rem;">Slow-Demand Price Cuts &amp; Availability</h3>
+            <p class="stat-desc">When demand cools or inventory builds, algorithms cut prices immediately rather than waiting for seasonal clearance. During high demand, transparent pricing rations scarce capacity for urgent needs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-status-row">
+        <div>
+          <span class="micro-label micro-label--primary">Click-and-Reveal Consumer Protection Toolkit</span>
+          <p class="prose-note" style="margin-bottom:0;">Open each card to review practical steps consumers and policymakers highlight for navigating dynamic markets.</p>
+        </div>
+        <button type="button" class="btn btn--secondary" id="toggle-all-defenses" onclick="toggleAllDefenses()">Reveal all 6 insights</button>
+      </div>
+
+      <div class="reveal-grid" id="defense-grid">
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'defense')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">1. Spot Personalized vs. Market Pricing</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal consumer insight</p>
+          <div class="reveal-body">
+            Check for mandatory algorithmic-pricing notices (required in New York and under EU Directive 2019/2161). When shopping online, compare prices in a logged-out browser session against a logged-in account to see whether browsing history or loyalty profiles are nudging your quote upward.
+          </div>
+        </button>
+
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'defense')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">2. Shift Timing When Your Schedule Allows</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal consumer insight</p>
+          <div class="reveal-body">
+            Because airline, hotel, and event algorithms reward early planning and penalize last-minute urgency, booking leisure travel weeks ahead avoids late-stage business-travel spikes. For rideshares and electric utilities, shifting trips or high-wattage appliances outside peak hours captures lower off-peak rates.
+          </div>
+        </button>
+
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'defense')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">3. Demand Upfront Pricing &amp; Price-Match Rules</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal consumer insight</p>
+          <div class="reveal-body">
+            Favor travel sites, hotels, and mobility apps that display full upfront dollar totals rather than surprise checkout multipliers. Check whether retailers offer price-match guarantees or short-window price-drop refunds if an automated markdown happens right after you buy.
+          </div>
+        </button>
+
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'defense')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">4. Watch Grocery Loyalty Fine Print</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal consumer insight</p>
+          <div class="reveal-body">
+            Even in Maryland—the first state to ban personal-data dynamic pricing in grocery stores and food delivery—consumer advocates note the law exempts prices tied to store loyalty programs. Compare base shelf prices across competing grocers and verify unit prices on staples like milk, eggs, and produce.
+          </div>
+        </button>
+
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'defense')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">5. Beware Emergency &amp; Low-Alternative Traps</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal consumer insight</p>
+          <div class="reveal-body">
+            Algorithms extract the steepest premiums when alternatives disappear—during storms, transit shutdowns, or single-vendor concert queues. Having backup transit options, refusing inflated secondary-market tickets, and reporting suspected disaster gouging to state attorneys general help curb abuse.
+          </div>
+        </button>
+
+        <button type="button" class="reveal-card" aria-expanded="false" onclick="toggleRevealCard(this, 'defense')">
+          <div class="reveal-card-top">
+            <h3 class="reveal-card-title">6. Support Clear Price-Change Guardrails</h3>
+            <span class="reveal-toggle-badge">+</span>
+          </div>
+          <p class="reveal-prompt">Click to reveal consumer insight</p>
+          <div class="reveal-body">
+            Policy researchers at Brookings and NYT Opinion highlight practical guardrails: requiring publicized prices to stay fixed for a set window (such as 24 hours or a single daily 6:00 AM update), banning surveillance-based personal pricing on essentials, and enforcing antitrust rules against shared pricing software.
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE 5-QUESTION QUIZ -->
+    <section class="primer-section" id="sec-quiz" aria-labelledby="h-quiz">
+      <div class="section-header">
+        <div>
+          <span class="micro-label micro-label--primary">Section 05 · Knowledge Check</span>
+          <h2 class="section-title" id="h-quiz">Test Your Understanding of Dynamic Pricing</h2>
+        </div>
+      </div>
+
+      <p class="prose-lead">
+        Answer all five scenarios below. Select an option to receive immediate feedback tailored to your choice, then use the horizontal slide controls to advance and track your score.
+      </p>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="quiz-topbar">
+          <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <span class="micro-label" id="quiz-step-label">Question 1 of 5</span>
+            <div class="quiz-progress-pips" id="quiz-pips" aria-label="Question progress">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="quiz-score-badge" id="quiz-score-tracker" aria-live="polite">
+            Score: 0 / 5
+          </div>
+        </div>
+
+        <div class="quiz-viewport">
+          <div class="quiz-track" id="quiz-track">
+            <!-- Slides populated by JS -->
+          </div>
+        </div>
+
+        <div class="quiz-nav-row">
+          <button type="button" class="btn btn--secondary" id="quiz-prev-btn" onclick="moveQuizSlide(-1)" disabled>
+            <span aria-hidden="true">←</span> Previous
+          </button>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn--secondary" id="quiz-reset-btn" onclick="resetQuizInline(this)">
+              Reset Quiz
+            </button>
+            <button type="button" class="btn btn--primary" id="quiz-next-btn" onclick="moveQuizSlide(1)">
+              Next Question <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FOR FURTHER INFORMATION -->
+    <section class="primer-section" id="sec-sources" aria-labelledby="h-sources">
+      <div class="section-header">
+        <div>
+          <span class="micro-label micro-label--primary">References · Alphabetical by Title</span>
+          <h2 class="section-title" id="h-sources">For Further Information</h2>
+        </div>
+      </div>
+
+      <p class="prose-note">
+        All 12 sources consulted for this primer are listed alphabetically by title below. Select any Copy address button to copy the web address to your clipboard.
+      </p>
+
+      <ul class="source-list" id="sources-list">
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">A Guide to Dynamic Pricing: Pros, Cons, and Tools to Help</span>
+            <span class="source-meta">Miranda Fraraccio · CO— by U.S. Chamber of Commerce (June 5, 2024)</span>
+            <span class="source-url">www.uschamber.com/co/run/finance/dynamic-pricing-strategies-and-tools</span>
+          </div>
+          <button type="button" class="ref-pill-btn" onclick="copyReferenceText(this, `www.uschamber.com/co/run/finance/dynamic-pricing-strategies-and-tools`)">Copy address</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">Dynamic pricing — Wikipedia</span>
+            <span class="source-meta">Wikipedia, The Free Encyclopedia (last edited November 15, 2026)</span>
+            <span class="source-url">en.wikipedia.org/wiki/Dynamic_pricing</span>
+          </div>
+          <button type="button" class="ref-pill-btn" onclick="copyReferenceText(this, `en.wikipedia.org/wiki/Dynamic_pricing`)">Copy address</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">Dynamic pricing and dynamic price strategy explained</span>
+            <span class="source-meta">Stripe Resources (updated August 14, 2025)</span>
+            <span class="source-url">stripe.com/resources/more/dynamic-pricing-explained</span>
+          </div>
+          <button type="button" class="ref-pill-btn" onclick="copyReferenceText(this, `stripe.com/resources/more/dynamic-pricing-explained`)">Copy address</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">Dynamic Pricing, Explained: Why Prices Are Changing More Often | WSJ Price Index</span>
+            <span class="source-meta">The Wall Street Journal · YouTube Video Excerpts</span>
+            <span class="source-url">www.youtube.com — Search: "Dynamic Pricing, Explained WSJ Price Index"</span>
+          </div>
+          <button type="button" class="ref-pill-btn" data-copy="Dynamic Pricing, Explained: Why Prices Are Changing More Often | WSJ Price Index (YouTube)" onclick="copyRefFromAttr(this)">Copy title</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">Dynamic Pricing: How Businesses Adjust Prices in Real-Time (3 minutes)</span>
+            <span class="source-meta">The Business Learning Hub (Dr. Doug) · YouTube Video Excerpts</span>
+            <span class="source-url">www.youtube.com — Search: "Dynamic Pricing: How Businesses Adjust Prices in Real-Time"</span>
+          </div>
+          <button type="button" class="ref-pill-btn" data-copy="Dynamic Pricing: How Businesses Adjust Prices in Real-Time (The Business Learning Hub, YouTube)" onclick="copyRefFromAttr(this)">Copy title</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">Dynamic Pricing Strategy Examples: 9 Cases, Wins &amp; Failures</span>
+            <span class="source-meta">Armin Kakas · Revology Analytics</span>
+            <span class="source-url">revologyanalytics.com/articles/dynamic-pricing-strategies/</span>
+          </div>
+          <button type="button" class="ref-pill-btn" onclick="copyReferenceText(this, `revologyanalytics.com/articles/dynamic-pricing-strategies/`)">Copy address</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">Dynamic pricing: Overview, importance, and tips for implementation (Types of dynamic pricing models)</span>
+            <span class="source-meta">Marshall Hargrave · Intuit Enterprise Suite Blog (March 11, 2025)</span>
+            <span class="source-url">erp.intuit.com/blog/pricing/pricing-strategy-models-dynamic/</span>
+          </div>
+          <button type="button" class="ref-pill-btn" onclick="copyReferenceText(this, `erp.intuit.com/blog/pricing/pricing-strategy-models-dynamic/`)">Copy address</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">Dynamic Pricing: What It Is &amp; Why It's Important</span>
+            <span class="source-meta">Kate Gibson · Harvard Business School Online (May 10, 2024)</span>
+            <span class="source-url">online.hbs.edu/blog/post/what-is-dynamic-pricing</span>
+          </div>
+          <button type="button" class="ref-pill-btn" onclick="copyReferenceText(this, `online.hbs.edu/blog/post/what-is-dynamic-pricing`)">Copy address</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">Goodbye, Price Tags. Hello, Dynamic Pricing.</span>
+            <span class="source-meta">New York Times Opinion · YouTube Video Excerpts</span>
+            <span class="source-url">www.youtube.com — Search: "Goodbye, Price Tags. Hello, Dynamic Pricing. NYT Opinion"</span>
+          </div>
+          <button type="button" class="ref-pill-btn" data-copy="Goodbye, Price Tags. Hello, Dynamic Pricing. (New York Times Opinion, YouTube)" onclick="copyRefFromAttr(this)">Copy title</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">Maryland becomes 1st state to ban 'dynamic pricing' in grocery stores</span>
+            <span class="source-meta">ABC News (Elizabeth Shelsey) · YouTube Video Excerpts</span>
+            <span class="source-url">www.youtube.com — Search: "Maryland becomes 1st state to ban dynamic pricing in grocery stores ABC News"</span>
+          </div>
+          <button type="button" class="ref-pill-btn" data-copy="Maryland becomes 1st state to ban 'dynamic pricing' in grocery stores (ABC News, YouTube)" onclick="copyRefFromAttr(this)">Copy title</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">What Is Dynamic Pricing? How It Works, With Examples</span>
+            <span class="source-meta">Piyusha Pilania · Salesforce Blog (February 19, 2026)</span>
+            <span class="source-url">www.salesforce.com/blog/category/sales/</span>
+          </div>
+          <button type="button" class="ref-pill-btn" onclick="copyReferenceText(this, `www.salesforce.com/blog/category/sales/`)">Copy address</button>
+        </li>
+
+        <li class="source-item">
+          <div class="source-main">
+            <span class="source-title">What is dynamic pricing, and why do consumers need better protections?</span>
+            <span class="source-meta">Darrell M. West · The Brookings Institution (March 18, 2026)</span>
+            <span class="source-url">www.brookings.edu/articles/what-is-dynamic-pricing-and-why-do-consumers-need-better-protections/</span>
+          </div>
+          <button type="button" class="ref-pill-btn" onclick="copyReferenceText(this, `www.brookings.edu/articles/what-is-dynamic-pricing-and-why-do-consumers-need-better-protections/`)">Copy address</button>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="primer-footer">
+      <span>Prepared by David Passmore (davidpassmore.net) for The Battle of Homestead Foundation/</span>
+      <span>Interactive Consumer Education Primer · December 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Copy reference helper (no outbound links, inline feedback)
+    function copyRefFromAttr(btn) {
+      if (!btn) return;
+      const val = btn.getAttribute('data-copy') || '';
+      copyReferenceText(btn, val);
+    }
+
+    function copyReferenceText(btn, textValue) {
+      if (!btn) return;
+      const original = btn.innerHTML;
+      const showCopied = function() {
+        btn.textContent = `Copied to clipboard`;
+        setTimeout(function() {
+          btn.innerHTML = original;
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textValue).then(showCopied).catch(function() {
+          btn.textContent = `Address ready: ${textValue}`;
+        });
+      } else {
+        btn.textContent = `Address: ${textValue}`;
+      }
+    }
+
+    // 2. Scroll Progress Indicator & Active Section Nav Pill
+    function updateReadingProgress() {
+      const fill = document.getElementById('reading-progress-fill');
+      if (fill) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        fill.style.width = `${pct.toFixed(1)}%`;
+      }
+      const sections = document.querySelectorAll('.primer-section');
+      const navLinks = document.querySelectorAll('.nav-pill');
+      let currentId = 'sec-definition';
+      sections.forEach(function(sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 180) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach(function(link) {
+        if (link.dataset.section === currentId) {
+          link.classList.add('is-active');
+        } else {
+          link.classList.remove('is-active');
+        }
+      });
+    }
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+
+    // 3. Click-and-Reveal Cards (Glossary & Consumer Defenses)
+    function updateRevealCounters() {
+      const synCards = document.querySelectorAll('#synonym-grid .reveal-card');
+      const synOpen = document.querySelectorAll('#synonym-grid .reveal-card[aria-expanded="true"]').length;
+      const synCounter = document.getElementById('synonym-progress');
+      if (synCounter) synCounter.textContent = `${synOpen} of ${synCards.length} terms explored`;
+
+      const defCards = document.querySelectorAll('#defense-grid .reveal-card');
+      const defOpen = document.querySelectorAll('#defense-grid .reveal-card[aria-expanded="true"]').length;
+      const defCounter = document.getElementById('defense-progress');
+      if (defCounter) defCounter.textContent = `${defOpen} of ${defCards.length} defenses checked`;
+    }
+
+    function toggleRevealCard(card, group) {
+      if (!card) return;
+      const expanded = card.getAttribute('aria-expanded') === 'true';
+      card.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      const badge = card.querySelector('.reveal-toggle-badge');
+      if (badge) badge.textContent = expanded ? '+' : '−';
+      updateRevealCounters();
+    }
+
+    function toggleAllGlossary() {
+      const cards = document.querySelectorAll('#synonym-grid .reveal-card');
+      const btn = document.getElementById('toggle-all-synonyms');
+      const allOpen = Array.from(cards).every(function(c) { return c.getAttribute('aria-expanded') === 'true'; });
+      cards.forEach(function(c) {
+        c.setAttribute('aria-expanded', allOpen ? 'false' : 'true');
+        const badge = c.querySelector('.reveal-toggle-badge');
+        if (badge) badge.textContent = allOpen ? '+' : '−';
+      });
+      if (btn) btn.textContent = allOpen ? `Reveal all terms` : `Collapse all terms`;
+      updateRevealCounters();
+    }
+
+    function toggleAllDefenses() {
+      const cards = document.querySelectorAll('#defense-grid .reveal-card');
+      const btn = document.getElementById('toggle-all-defenses');
+      const allOpen = Array.from(cards).every(function(c) { return c.getAttribute('aria-expanded') === 'true'; });
+      cards.forEach(function(c) {
+        c.setAttribute('aria-expanded', allOpen ? 'false' : 'true');
+        const badge = c.querySelector('.reveal-toggle-badge');
+        if (badge) badge.textContent = allOpen ? '+' : '−';
+      });
+      if (btn) btn.textContent = allOpen ? `Reveal all 6 insights` : `Collapse all 6 insights`;
+      updateRevealCounters();
+    }
+
+    // 4. Five-Model Mechanism Explorer Data & Tabs
+    const MODEL_DATA = {
+      demand: {
+        badge: `Demand-Based Pricing`,
+        summary: `Prices rise when current customer demand outpaces available supply and drop when demand cools.`,
+        signals: [`Booking velocity & cart activity`, `Local events or weather shifts`, `Available driver/seat supply`],
+        example: `Airlines raising fares as seats fill up, rideshare apps adding surge fares after a stadium concert, and hotels increasing room rates during local conventions.`,
+        watchout: `Feels exploitative during emergencies or when buyers have no reasonable alternative.`,
+        tagType: `tag-chip--warn`
+      },
+      time: {
+        badge: `Time-Based Pricing`,
+        summary: `Rates follow predictable clock or calendar cycles to shift demand away from congested peaks.`,
+        signals: [`Hour of the day (rush vs. off-peak)`, `Day of the week (weekday vs. weekend)`, `Seasonality & booking lead time`],
+        example: `Electric utilities charging higher evening peak rates and cheaper overnight rates; theme parks like Disneyland charging more in summer than winter; early-bird discounts.`,
+        watchout: `Generally seen as fair when schedules are clearly posted ahead of time.`,
+        tagType: `tag-chip--pos`
+      },
+      inventory: {
+        badge: `Inventory-Based Pricing`,
+        summary: `Prices respond to how much stock remains and how fast it must sell before expiring or becoming obsolete.`,
+        signals: [`Units left in warehouse or shelf`, `Sell-by / expiration horizon`, `Store-level sell-through velocity`],
+        example: `A specialty grocer using a morning freshness model to mark down strawberries before Sunday spoilage (cutting waste by 21%), or airlines discounting unsold seats days before departure.`,
+        watchout: `Often delivers genuine bargains to shoppers willing to buy near-term perishables.`,
+        tagType: `tag-chip--pos`
+      },
+      competitor: {
+        badge: `Competition-Based Pricing`,
+        summary: `Algorithms continuously scrape rival listings and automatically match, undercut, or hold a price floor.`,
+        signals: [`Real-time competitor price scrapes`, `Target market positioning`, `Minimum margin floors`],
+        example: `Amazon adjusting Tide Pods from $21.49 in the morning to $19.99 by evening to beat rival offers; a Fortune 500 mass retailer tracking three named competitors.`,
+        watchout: `Can trigger a "stalemate" where rival bots quickly match cuts and keep prices elevated (as seen in German gas stations).`,
+        tagType: `tag-chip--warn`
+      },
+      segmented: {
+        badge: `Segmented / Personalized Pricing`,
+        summary: `Different buyer groups—or individual shoppers—see different prices based on profile, location, or digital behavior.`,
+        signals: [`Loyalty status & purchase history`, `ZIP code / local competition`, `Browsing behavior & device data`],
+        example: `Loyalty flight discounts vs. new-buyer fares; B2B distributors tightening branch discounts in low-competition ZIP codes; online retailers altering prices based on browsing history.`,
+        watchout: `Highest privacy and fairness risk ("surveillance pricing")—targeted by NY disclosure law and MD grocery ban.`,
+        tagType: `tag-chip--err`
+      }
+    };
+
+    function selectModelTab(key, btn) {
+      const container = btn ? btn.parentElement : null;
+      if (container) {
+        container.querySelectorAll('.pill-tab').forEach(function(t) {
+          t.setAttribute('aria-selected', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-selected', 'true');
+      const d = MODEL_DATA[key];
+      const panel = document.getElementById('model-detail-panel');
+      if (!d || !panel) return;
+      panel.innerHTML = `
+        <div class="tab-panel-grid">
+          <div>
+            <span class="micro-label micro-label--primary">${d.badge}</span>
+            <h4 class="reveal-card-title" style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.25rem;">${d.summary}</h4>
+            <p style="margin: 0 0 var(--space-md); font-size: 0.95rem;"><strong>Real-world example:</strong> ${d.example}</p>
+            <span class="tag-chip ${d.tagType}">Consumer Watch-Out: ${d.watchout}</span>
+          </div>
+          <div style="background: var(--background); border: var(--hairline); border-radius: var(--modular-radius-alt); padding: var(--space-md);">
+            <span class="micro-label">Key Trigger Signals</span>
+            <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs); font-size: 0.9375rem;">
+              ${d.signals.map(function(s) { return `<li>${s}</li>`; }).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. Four-Sector Explorer Data & Tabs
+    const SECTOR_DATA = {
+      travel: {
+        label: `Travel &amp; Hospitality`,
+        headline: `Yield Management Turns Every Unsold Seat or Room Into a Perishable Clock`,
+        body: `Airlines and hotels pioneered dynamic pricing decades ago because an empty seat or hotel room cannot be stored for tomorrow. Algorithms track seats left, days until departure, search trends, local conferences, and historical cancellation rates.`,
+        bullets: [
+          `<strong>Airlines:</strong> A 2022 <em>Econometrica</em> study found dynamic pricing benefited early-booking leisure travelers (lower fares) while late-arriving business travelers paid higher fares—yielding higher overall market welfare than flat pricing.`,
+          `<strong>Hotels &amp; Booking Platforms:</strong> Expedia recalculates fares in real time as departure nears. Many hotels now show <em>upfront dynamic pricing</em>—explaining how events and dates affect rates—to reduce booking cancellations.`,
+          `<strong>Theme Parks:</strong> Disneyland and Disney World adopted dynamic pricing in 2016 (followed by Universal Studios), charging peak rates in summer when demand is inelastic and lower rates in winter.`
+        ],
+        tip: `Book leisure flights and hotels early; compare flexible dates to avoid event-driven surges.`
+      },
+      retail: {
+        label: `Retail &amp; Groceries`,
+        headline: `Digital Shelf Labels Bring E-Commerce Speed Into Brick-and-Mortar Aisles`,
+        body: `Online giants like Amazon adjust prices more than 2.5 million times daily to match rivals and respond to stock velocity. Now physical stores—including Best Buy, Kohl's, Kroger, and Walmart (rolling out digital labels across all U.S. stores by late 2026)—are bringing instant price updates to store shelves.`,
+        bullets: [
+          `<strong>Intraday Online Swings:</strong> WSJ tracked Tide Pods on Amazon dropping from $21.49 in the morning to $21.24 at noon and $19.99 by evening to beat competing retailers.`,
+          `<strong>Perishable Markdowns:</strong> A specialty grocer replaced static markdown ladders with a daily freshness-and-weather model, cutting perishable food waste by 21% and gaining 1.8% in category margin.`,
+          `<strong>Guardrails &amp; Exceptions:</strong> Top mass retailers cap how low bots can cut prices to prevent margin erosion. Meanwhile, certain jeans, athletic sneakers, and prestige cosmetics keep manufacturer-fixed prices.`
+        ],
+        tip: `Because regular grocery shoppers notice milk and egg price swings, watch unit prices and compare stores—especially where electronic tags are active.`
+      },
+      rideshare: {
+        label: `Rideshare &amp; Mobility`,
+        headline: `Real-Time Fare Multipliers Balance Drivers and Riders Block by Block`,
+        body: `Ride-hailing apps like Uber and Lyft adjust fares down to the neighborhood and minute. When requests spike faster than available drivers, higher fares ration rides to urgent travelers and incentivize more drivers onto the road.`,
+        bullets: [
+          `<strong>Rush-Hour Swing:</strong> A Monday 3:00 PM ride from Times Square to Central Park costing ~$17 can jump to ~$24 three hours later during evening demand (WSJ Price Index).`,
+          `<strong>Fasten's "Boost" Alternative:</strong> Instead of opaque multipliers, Fasten co-founder Vlad Christoff described letting riders opt into a 1.5× or 2× "boost" if no driver accepted the base rate—making the trade-off explicit.`,
+          `<strong>Emergency Caps &amp; Upfront Fares:</strong> After severe backlash during Hurricane Sandy and the Sydney café siege, Uber added emergency surge caps and shifted from raw multiplier badges to upfront dollar fares.`
+        ],
+        tip: `If a quote spikes at rush hour or right after a concert, walking a few blocks or waiting 15–20 minutes often resets local demand.`
+      },
+      entertainment: {
+        label: `Entertainment &amp; Dining`,
+        headline: `Concert Queues and Digital Menu Boards Have Become Flashpoints Over Fairness`,
+        body: `Live events have fixed, one-time inventory—making primary ticket sellers eager to capture willingness to pay before secondary scalpers do. Quick-service restaurants and cafes have also tested digital menu boards, though public framing has proved explosive.`,
+        bullets: [
+          `<strong>Ticketmaster Backlash:</strong> Introduced in 2022, dynamic ticketing drove Blink-182 seats to $600 and Bruce Springsteen seats to $4,000–$5,000. UK Oasis reunion pricing sparked hundreds of complaints, an ASA watchdog review, and European Commission scrutiny—leading Oasis (North America/Australia), Coldplay, and Iron Maiden to reject dynamic pricing.`,
+          `<strong>Global Sports:</strong> FIFA plans dynamic pricing for 2026 World Cup tickets after Copa América faced criticism over steep prices alongside empty seats.`,
+          `<strong>Wendy's 2024 Lesson:</strong> Announcing "dynamic pricing" tests on digital menu boards triggered instant outrage over perceived burger "surge pricing," forcing Wendy's to clarify it intended off-peak discounts.`
+        ],
+        tip: `Look for artists and venues committing to face-value or non-dynamic ticket sales, and check whether app-based restaurant deals offer off-peak discounts.`
+      }
+    };
+
+    function selectSectorTab(key, btn) {
+      const container = btn ? btn.parentElement : null;
+      if (container) {
+        container.querySelectorAll('.pill-tab').forEach(function(t) {
+          t.setAttribute('aria-selected', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-selected', 'true');
+      const s = SECTOR_DATA[key];
+      const panel = document.getElementById('sector-detail-panel');
+      if (!s || !panel) return;
+      panel.innerHTML = `
+        <div class="tab-panel-grid">
+          <div>
+            <span class="micro-label micro-label--secondary">${s.label}</span>
+            <h3 class="reveal-card-title" style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.3rem;">${s.headline}</h3>
+            <p style="margin: 0 0 var(--space-md); font-size: 0.95rem;">${s.body}</p>
+            <div style="background: var(--primary-container); border: var(--hairline); border-radius: var(--modular-radius-sm); padding: var(--space-md);">
+              <span class="micro-label micro-label--primary">Practical Buyer Move</span>
+              <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-primary-container); font-weight: 500;">${s.tip}</p>
+            </div>
+          </div>
+          <div>
+            <span class="micro-label">Documented Cases from Sources</span>
+            <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem; display: grid; gap: var(--space-sm); font-size: 0.9375rem;">
+              ${s.bullets.map(function(b) { return `<li>${b}</li>`; }).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // 6. Interactive Example Table (Filter + Sort + Row Inspector)
+    const EXAMPLE_ROWS = [
+      {
+        sector: `Travel`,
+        company: `Airlines & Expedia`,
+        mechanism: `Demand & Time`,
+        metric: `Lower early leisure fares vs. higher late business fares`,
+        detail: `Algorithms track remaining seats, days to departure, and competitor fares. Econometrica (2022) found early-booking leisure travelers gain welfare compared to flat pricing.`
+      },
+      {
+        sector: `Travel`,
+        company: `Disneyland / Disney World`,
+        mechanism: `Seasonal Demand`,
+        metric: `Up to ~20% higher peak summer tickets (adopted 2016)`,
+        detail: `With fixed daily park capacity, Disney and Universal Studios charge higher rates during summer peak demand and lower rates in winter off-seasons.`
+      },
+      {
+        sector: `Retail`,
+        company: `Amazon Marketplace`,
+        mechanism: `Competitor & Velocity`,
+        metric: `Tide Pods: $21.49 → $21.24 → $19.99 in one day`,
+        detail: `Amazon updates prices over 2.5 million times daily to match or beat rivals, alongside guardrails on hero items so bots do not erase margins unnecessarily.`
+      },
+      {
+        sector: `Retail`,
+        company: `Specialty Grocer (Perishables)`,
+        mechanism: `Inventory & Freshness`,
+        metric: `21% waste reduction; +1.8% category margin`,
+        detail: `Replaced rigid markdown ladders with a 6 AM daily score factoring freshness, weather, and store traffic—giving shoppers real-time discounts on produce.`
+      },
+      {
+        sector: `Retail`,
+        company: `Walmart, Best Buy, Kroger`,
+        mechanism: `Electronic Shelf Labels`,
+        metric: `Can update prices up to 6× per minute`,
+        detail: `Digital shelf tags eliminate manual paper re-stickering. Walmart plans digital shelf tags across all U.S. stores by late 2026 while stating prices are uniform across shoppers.`
+      },
+      {
+        sector: `Rideshare`,
+        company: `Uber & Lyft`,
+        mechanism: `Real-Time Supply/Demand`,
+        metric: `$17 (3 PM) vs. ~$24 (6 PM) NYC sample trip`,
+        detail: `Higher rush-hour fares ration scarce cars and attract drivers. Following emergency-surge criticism, Uber added crisis caps and upfront dollar fares.`
+      },
+      {
+        sector: `Entertainment`,
+        company: `Ticketmaster (Springsteen / Oasis)`,
+        mechanism: `Demand-Based Ticketing`,
+        metric: `Up to $4,000–$5,000 Springsteen; $600 Blink-182`,
+        detail: `Live tour surge pricing triggered regulatory probes in the UK and EU; Coldplay, Iron Maiden, and Oasis's North American/Australian tours later declined dynamic pricing.`
+      },
+      {
+        sector: `Entertainment`,
+        company: `Wendy's Digital Menu Boards (2024)`,
+        mechanism: `Time-of-Day Framing Failure`,
+        metric: `Walked back within days after public outcry`,
+        detail: `Planned time-of-day menu testing was announced as "dynamic pricing," which consumers read as surge pricing—showing how opaque communication destroys trust.`
+      }
+    ];
+
+    let exampleSortCol = 'sector';
+    let exampleSortAsc = true;
+    let selectedExampleIdx = -1;
+
+    function sortExampleTable(col) {
+      if (exampleSortCol === col) {
+        exampleSortAsc = !exampleSortAsc;
+      } else {
+        exampleSortCol = col;
+        exampleSortAsc = true;
+      }
+      renderExampleTable();
+    }
+
+    function renderExampleTable() {
+      const filterEl = document.getElementById('example-sector-filter');
+      const filterVal = filterEl ? filterEl.value : 'all';
+      const tbody = document.getElementById('example-table-body');
+      if (!tbody) return;
+
+      let rows = EXAMPLE_ROWS.filter(function(r) {
+        return filterVal === 'all' || r.sector === filterVal;
+      });
+
+      rows.sort(function(a, b) {
+        const va = String(a[exampleSortCol]).toLowerCase();
+        const vb = String(b[exampleSortCol]).toLowerCase();
+        if (va < vb) return exampleSortAsc ? -1 : 1;
+        if (va > vb) return exampleSortAsc ? 1 : -1;
+        return 0;
+      });
+
+      tbody.innerHTML = rows.map(function(r, idx) {
+        const isSel = idx === selectedExampleIdx ? 'is-selected' : '';
+        return `
+          <tr class="${isSel}" tabindex="0" onclick="inspectExampleRow(${idx}, '${filterVal}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectExampleRow(${idx}, '${filterVal}');}">
+            <td><span class="tag-chip">${r.sector}</span></td>
+            <td><strong>${r.company}</strong></td>
+            <td>${r.mechanism}</td>
+            <td class="tabular">${r.metric}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function inspectExampleRow(idx, filterVal) {
+      let rows = EXAMPLE_ROWS.filter(function(r) {
+        return filterVal === 'all' || r.sector === filterVal;
+      });
+      rows.sort(function(a, b) {
+        const va = String(a[exampleSortCol]).toLowerCase();
+        const vb = String(b[exampleSortCol]).toLowerCase();
+        if (va < vb) return exampleSortAsc ? -1 : 1;
+        if (va > vb) return exampleSortAsc ? 1 : -1;
+        return 0;
+      });
+      selectedExampleIdx = idx;
+      renderExampleTable();
+      const row = rows[idx];
+      const box = document.getElementById('example-row-inspector');
+      if (row && box) {
+        box.innerHTML = `<span class="micro-label micro-label--primary">${row.sector} · ${row.company}</span><p style="margin: var(--space-xs) 0 0;">${row.detail}</p>`;
+      }
+    }
+
+    // 7. Regulatory Table
+    const REG_DATA = [
+      {
+        region: `US`,
+        jurisdiction: `Maryland (State Law HB0895)`,
+        measure: `Ban on Personal-Data Grocery Dynamic Pricing`,
+        rule: `First U.S. state to prohibit grocery stores and food delivery services from using AI and shoppers' personal information to charge individualized higher prices; requires publicized prices to remain stable (e.g., 24-hour window).`,
+        penalty: `Fines up to $10,000 per violation (effective Oct 1). Note: Consumer advocates flag an exemption for store loyalty-program discounts.`
+      },
+      {
+        region: `US`,
+        jurisdiction: `New York (S3008C)`,
+        measure: `Algorithmic Pricing Disclosure Act`,
+        rule: `Requires businesses to display a clear notice ("This price was set by an algorithm using your personal data") whenever prices are personalized using consumer data (effective Nov 2025).`,
+        penalty: `Civil penalties up to $1,000 per violation.`
+      },
+      {
+        region: `US`,
+        jurisdiction: `U.S. Dept. of Justice & Lawmakers`,
+        measure: `RealPage Antitrust Suit & Airline Scrutiny`,
+        rule: `DOJ sued RealPage over shared pricing software allegedly coordinating inflated rents across landlords (resulting in a settlement changing practices); U.S. lawmakers also pressed Delta Air Lines to assure it will not AI-personalize fares.`,
+        penalty: `Federal antitrust enforcement & congressional oversight.`
+      },
+      {
+        region: `Europe`,
+        jurisdiction: `European Union`,
+        measure: `Directive 2019/2161 & Digital Services Act`,
+        rule: `Permits dynamic pricing driven by market supply and demand, but requires businesses to disclose whenever a price is personalized via automated decision-making; DSA mandates broader online transaction transparency.`,
+        penalty: `EU-wide consumer protection enforcement; European Commission also opened examination into Ticketmaster dynamic pricing.`
+      },
+      {
+        region: `Europe`,
+        jurisdiction: `United Kingdom`,
+        measure: `ASA & Parliamentary Ticketing Scrutiny`,
+        rule: `Hundreds of Oasis reunion fans complained to the Advertising Standards Authority (ASA) over surge ticket pricing; UK watchdog warned sales may have misled fans, prompting Parliamentary questioning.`,
+        penalty: `Formal regulatory review & industry pressure leading major tours to drop dynamic ticketing.`
+      }
+    ];
+
+    function filterRegTable(region, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.pill-tab').forEach(function(t) {
+          t.setAttribute('aria-selected', 'false');
+        });
+        btn.setAttribute('aria-selected', 'true');
+      }
+      const tbody = document.getElementById('reg-table-body');
+      if (!tbody) return;
+      const rows = REG_DATA.filter(function(r) {
+        return region === 'all' || r.region === region;
+      });
+      tbody.innerHTML = rows.map(function(r) {
+        return `
+          <tr>
+            <td><strong>${r.jurisdiction}</strong></td>
+            <td>${r.measure}</td>
+            <td>${r.rule}</td>
+            <td>${r.penalty}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 8. 5-Question Quiz with Horizontal Slide Navigation & Option-Specific Feedback
+    const QUIZ_QUESTIONS = [
+      {
+        kicker: `Question 1 · Definitions`,
+        prompt: `How does "surveillance pricing" differ from standard demand-based dynamic pricing?`,
+        options: [
+          {
+            letter: `A`,
+            text: `Surveillance pricing uses an individual's personal data, browsing history, or location to tailor a price specifically to them, whereas demand-based pricing adjusts prices for everyone based on overall market supply and demand.`,
+            correct: true,
+            feedback: `Correct. Market-wide demand pricing reacts to shared conditions like flight capacity or rush-hour traffic, whereas surveillance pricing mines personal data to estimate what one specific shopper is willing to pay.`
+          },
+          {
+            letter: `B`,
+            text: `Surveillance pricing only occurs on physical electronic shelf labels in grocery stores, while demand-based pricing only operates on online travel websites.`,
+            correct: false,
+            feedback: `Not quite. Electronic shelf labels can update storewide prices rapidly, but surveillance pricing is most common online and in apps where browsing history, device signals, and loyalty data can be tracked individually.`
+          },
+          {
+            letter: `C`,
+            text: `Surveillance pricing always gives lower discounts to returning shoppers, whereas demand-based pricing always increases prices above the list sticker.`,
+            correct: false,
+            feedback: `Partially misleading. While platforms sometimes offer discounts to entice return shoppers, surveillance pricing can also raise prices when data signals high urgency or fewer local alternatives—and demand-based pricing also lowers prices during slow periods.`
+          }
+        ]
+      },
+      {
+        kicker: `Question 2 · Real-World Backlash`,
+        prompt: `Why did Wendy's 2024 digital menu board announcement spark widespread consumer backlash, even though restaurants have long offered happy-hour and lunch-special pricing?`,
+        options: [
+          {
+            letter: `A`,
+            text: `Federal retail laws prohibit fast-food chains from changing posted menu prices more than once per quarter.`,
+            correct: false,
+            feedback: `Incorrect. Dynamic pricing is legal in most sectors when non-discriminatory and properly disclosed; Wendy's backlash was driven by consumer perception and messaging rather than a quarterly price-change ban.`
+          },
+          {
+            letter: `B`,
+            text: `The company framed the pilot as "dynamic pricing" without pre-positioned fairness commitments, causing consumers to read it as surge pricing on burgers during busy mealtimes.`,
+            correct: true,
+            feedback: `Correct. As Revology Analytics notes, the technical change was minor, but using the term "dynamic pricing" triggered riders' memories of Uber surge pricing before Wendy's clarified it planned off-peak discounts.`
+          },
+          {
+            letter: `C`,
+            text: `Digital menu boards automatically scan customers' smartphones in the drive-thru to charge each driver a different price.`,
+            correct: false,
+            feedback: `Incorrect. Digital menu boards display one posted price to everyone in the restaurant at a given moment; they are different from personalized app pricing.`
+          }
+        ]
+      },
+      {
+        kicker: `Question 3 · Algorithmic Coordination`,
+        prompt: `According to research highlighted in the primer (such as the German gas station study), what can happen when rival businesses use independent competitor-tracking pricing algorithms?`,
+        options: [
+          {
+            letter: `A`,
+            text: `Algorithms rapidly detect and match every price cut, creating a stalemate that discourages undercutting and keeps prices higher—around 15% higher in the German gas station study.`,
+            correct: true,
+            feedback: `Correct. Because each bot instantly matches any rival's discount, neither station gains lasting market share from cutting prices—leading to an automated stalemate with higher fuel costs for drivers.`
+          },
+          {
+            letter: `B`,
+            text: `Independent algorithms invariably trigger relentless price wars that force retail prices down to wholesale cost across every industry.`,
+            correct: false,
+            feedback: `Only half the picture. Without minimum margin floors, naive matching bots can spark price wars—but mature competitor-monitoring algorithms often produce the opposite outcome: tacitly stabilized higher prices.`
+          },
+          {
+            letter: `C`,
+            text: `Using separate algorithms is legally identical to the DOJ RealPage antitrust case only when gas stations are located in the same city.`,
+            correct: false,
+            feedback: `Incorrect. In the RealPage case, competing landlords allegedly used a shared third-party algorithm to coordinate rents, whereas independent algorithms reaching a stalemate remain a complex legal gray area.`
+          }
+        ]
+      },
+      {
+        kicker: `Question 4 · Regulation`,
+        prompt: `How does Maryland's landmark grocery dynamic pricing law differ from New York's Algorithmic Pricing Disclosure Act?`,
+        options: [
+          {
+            letter: `A`,
+            text: `Maryland banned all airline and rideshare surge pricing statewide, while New York banned electronic shelf labels in supermarkets.`,
+            correct: false,
+            feedback: `Incorrect. Maryland's ban specifically targets grocery stores and food delivery services—not airlines or rideshares—and New York requires disclosure rather than banning electronic shelf tags.`
+          },
+          {
+            letter: `B`,
+            text: `Both states outlawed store loyalty-program discounts completely so every shopper always sees the same checkout price.`,
+            correct: false,
+            feedback: `Not quite. Consumer advocates specifically noted that Maryland's law does not apply to prices tied to store loyalty programs, leaving a gap shoppers should watch.`
+          },
+          {
+            letter: `C`,
+            text: `Maryland banned grocery and food-delivery dynamic pricing based on shoppers' personal data (with fines up to $10,000), while New York requires businesses to disclose when an algorithm used personal data to set a price.`,
+            correct: true,
+            feedback: `Correct. Maryland took an outright prohibition approach for groceries and food delivery, whereas New York enacted a transparency mandate backed by civil penalties up to $1,000 per violation.`
+          }
+        ]
+      },
+      {
+        kicker: `Question 5 · Consumer Strategy`,
+        prompt: `Based on the evidence in this primer, in which situation is an adult consumer most likely to benefit from dynamic pricing?`,
+        options: [
+          {
+            letter: `A`,
+            text: `When booking leisure travel well in advance, shifting energy or rideshare use to off-peak hours, or buying marked-down perishables that grocers clear to reduce waste.`,
+            correct: true,
+            feedback: `Correct. Early-booking leisure travelers (Econometrica, 2022), off-peak utility/transit users, and grocery shoppers buying dynamically discounted perishables all capture lower prices under market-based dynamic pricing.`
+          },
+          {
+            letter: `B`,
+            text: `When waiting until the final minutes of an urgent local storm or rush-hour commute when few alternatives exist.`,
+            correct: false,
+            feedback: `Incorrect. Low-alternative urgency is the exact scenario where demand-based surge models charge the highest premiums.`
+          },
+          {
+            letter: `C`,
+            text: `When staying logged into a single platform and repeatedly refreshing the same item page without comparing rival sellers.`,
+            correct: false,
+            feedback: `Incorrect. Repeatedly viewing an item while logged in can signal high purchase intent to segmented pricing systems, whereas comparing sellers and logged-out views protects your bargaining position.`
+          }
+        ]
+      }
+    ];
+
+    let quizCurrentIndex = 0;
+    const quizSelections = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+    function renderQuiz() {
+      const track = document.getElementById('quiz-track');
+      const pips = document.getElementById('quiz-pips');
+      if (!track || !pips) return;
+
+      track.innerHTML = QUIZ_QUESTIONS.map(function(q, qIdx) {
+        const chosenOpt = quizSelections[qIdx];
+        const isAnswered = chosenOpt !== null;
+        const optHtml = q.options.map(function(opt, oIdx) {
+          let cls = 'quiz-option';
+          if (isAnswered) {
+            if (chosenOpt === oIdx && opt.correct) cls += ' is-chosen-correct';
+            else if (chosenOpt === oIdx && !opt.correct) cls += ' is-chosen-wrong';
+            else if (opt.correct) cls += ' is-revealed-correct';
+          }
+          return `
+            <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="chooseQuizOption(${qIdx}, ${oIdx})">
+              <span class="quiz-option-letter">${opt.letter}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        let fbHtml = `<div class="quiz-feedback" aria-live="polite"></div>`;
+        if (isAnswered) {
+          const picked = q.options[chosenOpt];
+          const fbCls = picked.correct ? 'quiz-feedback is-visible quiz-feedback--correct' : 'quiz-feedback is-visible quiz-feedback--wrong';
+          fbHtml = `<div class="${fbCls}" aria-live="polite"><strong>Option ${picked.letter}:</strong> ${picked.feedback}</div>`;
+        }
+
+        return `
+          <div class="quiz-slide" aria-hidden="${qIdx !== quizCurrentIndex}">
+            <span class="micro-label micro-label--secondary">${q.kicker}</span>
+            <h3 class="quiz-question-text">${q.prompt}</h3>
+            <div class="quiz-options">${optHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join('');
+
+      updateQuizChrome();
+    }
+
+    function updateQuizChrome() {
+      const track = document.getElementById('quiz-track');
+      if (track) {
+        track.style.transform = `translateX(-${quizCurrentIndex * 100}%)`;
+      }
+      const stepLabel = document.getElementById('quiz-step-label');
+      if (stepLabel) {
+        stepLabel.textContent = `Question ${quizCurrentIndex + 1} of ${QUIZ_QUESTIONS.length}`;
+      }
+
+      let score = 0;
+      let answeredCount = 0;
+      quizSelections.forEach(function(sel, idx) {
+        if (sel !== null) {
+          answeredCount += 1;
+          if (QUIZ_QUESTIONS[idx].options[sel].correct) score += 1;
+        }
+      });
+
+      const scoreBadge = document.getElementById('quiz-score-tracker');
+      if (scoreBadge) {
+        scoreBadge.textContent = answeredCount === QUIZ_QUESTIONS.length
+          ? `Final Score: ${score} / ${QUIZ_QUESTIONS.length}`
+          : `Score: ${score} / ${QUIZ_QUESTIONS.length}`;
+      }
+
+      const pips = document.getElementById('quiz-pips');
+      if (pips) {
+        pips.innerHTML = QUIZ_QUESTIONS.map(function(q, idx) {
+          let cls = 'quiz-pip';
+          if (idx === quizCurrentIndex) cls += ' is-current';
+          else if (quizSelections[idx] !== null) {
+            cls += q.options[quizSelections[idx]].correct ? ' is-correct' : ' is-wrong';
+          }
+          return `<span class="${cls}" title="Question ${idx + 1}"></span>`;
+        }).join('');
+      }
+
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (prevBtn) prevBtn.disabled = quizCurrentIndex === 0;
+      if (nextBtn) {
+        if (quizCurrentIndex === QUIZ_QUESTIONS.length - 1) {
+          nextBtn.textContent = `Start Over ↺`;
+          nextBtn.onclick = function() {
+            quizCurrentIndex = 0;
+            renderQuiz();
+          };
+        } else {
+          nextBtn.innerHTML = `Next Question <span aria-hidden="true">→</span>`;
+          nextBtn.onclick = function() {
+            moveQuizSlide(1);
+          };
+        }
+      }
+    }
+
+    function chooseQuizOption(qIdx, oIdx) {
+      if (quizSelections[qIdx] !== null) return;
+      quizSelections[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function moveQuizSlide(delta) {
+      const next = quizCurrentIndex + delta;
+      if (next < 0 || next >= QUIZ_QUESTIONS.length) return;
+      quizCurrentIndex = next;
+      updateQuizChrome();
+      const slides = document.querySelectorAll('.quiz-slide');
+      slides.forEach(function(s, i) {
+        s.setAttribute('aria-hidden', i !== quizCurrentIndex ? 'true' : 'false');
+      });
+    }
+
+    function resetQuizInline(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reset Quiz`;
+          }
+        }, 3000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Quiz`;
+      for (let i = 0; i < quizSelections.length; i++) {
+        quizSelections[i] = null;
+      }
+      quizCurrentIndex = 0;
+      renderQuiz();
+    }
+
+    // Initialize interactive sections on load
+    document.addEventListener('DOMContentLoaded', function() {
+      const firstModelTab = document.querySelector('#sec-definition .pill-tab');
+      selectModelTab('demand', firstModelTab);
+
+      const firstSectorTab = document.querySelector('#sec-examples .pill-tab');
+      selectSectorTab('travel', firstSectorTab);
+
+      renderExampleTable();
+      filterRegTable('all', null);
+      renderQuiz();
+      updateRevealCounters();
+      updateReadingProgress();
+    });
+  </script>
+</body>
+</html>
