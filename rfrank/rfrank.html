@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Russell Frank — Public &amp; Academic Writings Briefing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --secondary-border: 1px solid var(--data-context);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+      --tag-warm-bg: #f5e6c4;
+      --tag-pine-bg: #e4efe9;
+      --tag-slate-bg: #e6eef1;
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.35rem, 1.4rem + 3.5vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p { margin: 0 0 var(--space-md); max-width: 65ch; }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 600; color: var(--on-surface); }
+    em { font-style: italic; }
+
+    /* Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Hero Masthead */
+    .hero-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1.08;
+      max-width: 22ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--secondary);
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    /* Section Jump Nav */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .toc-link .index-num {
+      color: var(--tertiary);
+    }
+
+    /* Key Figures Grid */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .figure-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* Section Architecture */
+    .briefing-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      margin-bottom: var(--space-xs);
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    /* Asymmetric Editorial Split */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Aside / Callout Box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+
+    /* Chips & Tags */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      line-height: 1.3;
+    }
+    .tag-chip-slate {
+      background: var(--tag-slate-bg);
+      color: var(--secondary);
+    }
+    .tag-chip-pine {
+      background: var(--tag-pine-bg);
+      color: var(--positive);
+    }
+
+    /* Buttons & Filter Pills */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: var(--secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn.is-active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-active:hover,
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Interactive Timeline Module */
+    .timeline-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+    }
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .timeline-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .timeline-item:hover {
+      background: var(--surface-container);
+    }
+    .timeline-item.is-selected {
+      background: var(--surface-container);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    .tl-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      min-width: 7ch;
+    }
+    .tl-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .tl-kind {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .timeline-detail {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Data Table (Book Specs & Credentials) */
+    .dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+    }
+    .dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-size: 0.9375rem;
+    }
+    .dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+    .table-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      white-space: nowrap;
+      width: 30%;
+    }
+
+    /* Field-Note Explorer (Among the Woo People) */
+    .field-explorer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .field-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .field-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .field-list li {
+      line-height: 1.55;
+    }
+    .quote-card {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-style: italic;
+      line-height: 1.48;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quote-attr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Perspective Polarity Matrix */
+    .polarity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .polarity-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--data-1);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .polarity-card.is-humor {
+      border-top-color: var(--data-2);
+    }
+    .polarity-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .polarity-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+
+    /* Evidence Weigher Interactive */
+    .evidence-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .evidence-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .evidence-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .evidence-btn:hover {
+      background: var(--surface-container);
+    }
+    .evidence-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .evidence-btn.is-active .index-num {
+      color: var(--primary-container);
+    }
+    .evidence-btn-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+    .evidence-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .contrast-pane {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .contrast-pane.is-intent {
+      background: var(--surface-container-low);
+      border: 1px solid var(--secondary);
+    }
+
+    /* Scholarly Newslore & Fake News Framework */
+    .taxonomy-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .taxonomy-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+
+    /* Interactive Classifier Diagnostic */
+    .classifier-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .classifier-prompt {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .classifier-feedback {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9375rem;
+    }
+    .classifier-feedback.is-correct {
+      border-left-color: var(--positive);
+    }
+    .classifier-feedback.is-review {
+      border-left-color: var(--warning);
+    }
+
+    /* Good Day Cafe Discussion Threads */
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .prompt-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .prompt-card:hover {
+      background: var(--surface-container);
+    }
+    .prompt-card.is-flagged {
+      box-shadow: inset 0 0 0 2px var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .prompt-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .flag-status {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .prompt-card.is-flagged .flag-status {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .briefing-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .footer-explicit {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .footer-sources {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      max-width: 78ch;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .editorial-split,
+      .timeline-grid,
+      .field-panel,
+      .evidence-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .timeline-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+      .dossier-table,
+      .dossier-table tbody,
+      .dossier-table tr,
+      .dossier-table td {
+        display: block;
+        width: 100%;
+      }
+      .table-key {
+        width: 100%;
+        padding-bottom: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Briefing Dossier</span>
+          <span class="dossier-meta">State College, PA &middot; Happy Valley Profile</span>
+        </div>
+        <span class="dossier-meta">Background for Dec 4, 2026 Discussion</span>
+      </div>
+
+      <div>
+        <h1 class="title">Russell Frank: Folklorist of Happy Valley &amp; the Digital Town Square</h1>
+        <p class="standfirst">
+          A synthesis of Russell Frank’s 22 years of State College newspaper columns, his 2017 collection <em>Among the Woo People</em>, and his academic scholarship on internet “newslore” and fake news.
+        </p>
+      </div>
+
+      <nav class="toc-strip" aria-label="Briefing sections">
+        <a class="toc-link" href="#sec-profile"><span class="index-num">01</span> Career &amp; Credentials</a>
+        <a class="toc-link" href="#sec-woo-people"><span class="index-num">02</span> Among the Woo People</a>
+        <a class="toc-link" href="#sec-perspective"><span class="index-num">03</span> Satire vs. Condescension</a>
+        <a class="toc-link" href="#sec-newslore"><span class="index-num">04</span> Newslore &amp; Fake News</a>
+        <a class="toc-link" href="#sec-cafe"><span class="index-num">05</span> Good Day Café Agenda</a>
+      </nav>
+
+      <div class="figures-grid">
+        <div class="figure-card">
+          <span class="figure-label">Local Column Output</span>
+          <span class="figure-value">~1,100</span>
+          <span class="figure-note">Short essays &amp; columns across 22 years in State College</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">2017 Anthology</span>
+          <span class="figure-value">Nearly 90</span>
+          <span class="figure-note">Essays selected from 1,000+ columns (1995–2016)</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Highlands Tenure</span>
+          <span class="figure-value">16 Years</span>
+          <span class="figure-note">Lived inside the fraternity district before moving to College Heights</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Fulbright Fellowships</span>
+          <span class="figure-value">2 Terms</span>
+          <span class="figure-note">Ukraine (2012–2013) and Greece (2019–2020)</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-grid" style="padding: 0; max-width: 100%; margin: 0;">
+
+      <!-- SECTION 01: AUTHOR PROFILE & TRAJECTORY -->
+      <section id="sec-profile" class="briefing-section reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 01</span>
+            <span class="dossier-meta">Author Profile &amp; Public Footprint</span>
+          </div>
+          <span class="dossier-meta">Journalist &middot; Folklorist &middot; Educator</span>
+        </div>
+
+        <div>
+          <h2 class="section-heading">From New York and California newsrooms to Penn State’s Bellisario College</h2>
+          <p class="section-deck">
+            Frank’s columns blend beat-reporter observation with doctoral training in folklore, linking his public essays directly to his university teaching and digital media research.
+          </p>
+        </div>
+
+        <div class="editorial-split">
+          <div>
+            <p>
+              Born and raised in New York City, Russell Frank spent 20 years in California working as a printer, graduate student, folklorist, reporter, and teacher. That hybrid background—combining print craft, fieldwork, and daily journalism—shaped the voice he brought to State College, Pennsylvania (“Happy Valley”) in 1995 when he became features editor at the <em>Centre Daily Times</em>.
+            </p>
+            <p>
+              Three years later, in 1998, Frank joined the faculty at Pennsylvania State University, where he serves as Associate Professor of Communications in the Donald P. Bellisario College of Communications. In the classroom, he teaches news writing, feature writing, column writing, news media ethics, and the literature of journalism—subjects that mirror his 14-year column run at the <em>Centre Daily Times</em> (1995–2009) and his subsequent weekly column at <em>StateCollege.com</em> starting in 2009.
+            </p>
+          </div>
+
+          <aside class="aside-box" aria-label="Academic credentials and media reach">
+            <span class="aside-title">Academic Credentials &amp; Affiliations</span>
+            <table class="dossier-table">
+              <tbody>
+                <tr>
+                  <td class="table-key">B.A.</td>
+                  <td>SUNY Binghamton (Creative Writing and Literature)</td>
+                </tr>
+                <tr>
+                  <td class="table-key">M.A.</td>
+                  <td>UCLA (Folklore and Mythology)</td>
+                </tr>
+                <tr>
+                  <td class="table-key">Ph.D.</td>
+                  <td>University of Pennsylvania (Folklore and Folklife)</td>
+                </tr>
+                <tr>
+                  <td class="table-key">Fulbright</td>
+                  <td>Ukraine (2012–2013) &middot; Greece (2019–2020)</td>
+                </tr>
+                <tr>
+                  <td class="table-key">Societies</td>
+                  <td>National Society of Newspaper Columnists; American Folklore Society; International Association for Literary Journalism Studies; International Society for Contemporary Legend Research</td>
+                </tr>
+              </tbody>
+            </table>
+            <div>
+              <span class="aside-title" style="display:block; margin-bottom: var(--space-sm);">National &amp; Regional Bylines</span>
+              <div class="tag-row">
+                <span class="tag-chip tag-chip-slate">The New York Times</span>
+                <span class="tag-chip tag-chip-slate">Los Angeles Times</span>
+                <span class="tag-chip tag-chip-slate">The Washington Post</span>
+                <span class="tag-chip tag-chip-slate">Chicago Tribune</span>
+                <span class="tag-chip tag-chip-slate">Pittsburgh Post-Gazette</span>
+                <span class="tag-chip tag-chip-slate">San Jose Mercury News</span>
+                <span class="tag-chip tag-chip-slate">The Hill</span>
+                <span class="tag-chip tag-chip-slate">The Conversation</span>
+                <span class="tag-chip tag-chip-slate">Fortune</span>
+                <span class="tag-chip tag-chip-slate">NewsBreak</span>
+                <span class="tag-chip tag-chip-slate">Hidden Compass</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Interactive Career & Publication Timeline -->
+        <div class="timeline-shell">
+          <div class="timeline-header">
+            <div>
+              <span class="figure-label">Interactive Career Chronicle</span>
+              <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Two Decades Bridging Journalism and Folklore</h3>
+            </div>
+            <div class="btn-group" role="group" aria-label="Filter career milestones">
+              <button type="button" class="btn is-active" data-tl-filter="all" onclick="filterTimeline('all', this)">All Milestones</button>
+              <button type="button" class="btn" data-tl-filter="journalism" onclick="filterTimeline('journalism', this)">Journalism &amp; Columns</button>
+              <button type="button" class="btn" data-tl-filter="scholarship" onclick="filterTimeline('scholarship', this)">Folklore &amp; Teaching</button>
+            </div>
+          </div>
+
+          <div class="timeline-grid">
+            <div class="timeline-list" id="timeline-list" role="listbox" aria-label="Career timeline items"></div>
+            <div class="timeline-detail" id="timeline-detail" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: AMONG THE WOO PEOPLE -->
+      <section id="sec-woo-people" class="briefing-section reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 02</span>
+            <span class="dossier-meta">Book Analysis &middot; Keystone Books Series</span>
+          </div>
+          <span class="dossier-meta">Penn State University Press, October 2017</span>
+        </div>
+
+        <div>
+          <h2 class="section-heading">“Mock ethnography” in the Highlands: decoding <em>Among the Woo People</em></h2>
+          <p class="section-deck">
+            Drawing on his training in folklore and anthropology, Frank approaches State College’s fraternity district as an observant participant rather than a distant critic.
+          </p>
+        </div>
+
+        <div class="editorial-split">
+          <div>
+            <p>
+              Published in October 2017 by Penn State University Press as part of its Keystone Books series—with cover art by Hallie Bateman—<em>Among the Woo People: A Survival Guide for Living in a College Town</em> gathers nearly 90 of Frank’s finest columns from a pool of more than 1,000 written between 1995 and 2016.
+            </p>
+            <p>
+              Frank did not coin the book’s title phrase himself; a neighbor came up with “Woo people” to describe groups of undergraduates walking down the street at night who would “pierce the nighttime silence with warlike cries,” predominantly yelling “Woooo!” Having bought a home in the Highlands enclave—State College’s fraternity district—Frank and his family spent 16 years living among oversized student lodgings before eventually relocating to College Heights.
+            </p>
+            <p>
+              To frame these neighborhood dispatches, Frank turned to his graduate education at UCLA and the University of Pennsylvania. He treats the columns as “mock anthropological studies” or ethnographies, writing as if an observer had “parachuted in among these unknown people that we know very little about… to describe their life ways.” Reviewers and colleagues describe the resulting voice as a “wise-guy city boy who loves the outdoors,” balancing journalistic precision with essayistic reflection.
+            </p>
+          </div>
+
+          <aside class="aside-box" aria-label="Book metadata summary">
+            <span class="aside-title">Volume Dossier</span>
+            <table class="dossier-table">
+              <tbody>
+                <tr>
+                  <td class="table-key">Author</td>
+                  <td>Russell Frank (Cover Art: Hallie Bateman)</td>
+                </tr>
+                <tr>
+                  <td class="table-key">Publisher</td>
+                  <td>Penn State University Press (Keystone Books, Oct 2017)</td>
+                </tr>
+                <tr>
+                  <td class="table-key">Span</td>
+                  <td>1995–2016 (20+ years in State College, PA)</td>
+                </tr>
+                <tr>
+                  <td class="table-key">Selection</td>
+                  <td>Nearly 90 columns chosen from 1,000+ essays</td>
+                </tr>
+                <tr>
+                  <td class="table-key">Setting</td>
+                  <td>Highlands enclave / fraternity district of State College</td>
+                </tr>
+                <tr>
+                  <td class="table-key">Themes</td>
+                  <td>College-town dynamics, fraternity culture, intercollegiate sports, faculty/classroom life, local flora/fauna, community changes</td>
+                </tr>
+              </tbody>
+            </table>
+          </aside>
+        </div>
+
+        <!-- Interactive Ethnographic Field-Note Explorer -->
+        <div class="field-explorer">
+          <div class="timeline-header" style="padding-bottom: var(--space-sm);">
+            <div>
+              <span class="figure-label">Interactive Field-Note Explorer</span>
+              <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Ethnographic Observations from State College</h3>
+            </div>
+            <div class="btn-group" role="group" aria-label="Select ethnographic theme">
+              <button type="button" class="btn is-active" onclick="selectFieldTheme('antics', this)">Highlands &amp; Antics</button>
+              <button type="button" class="btn" onclick="selectFieldTheme('rituals', this)">Sports &amp; Counter-Traditions</button>
+              <button type="button" class="btn" onclick="selectFieldTheme('voice', this)">The Mock-Ethnographer Lens</button>
+            </div>
+          </div>
+
+          <div class="field-panel" id="field-panel" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: EVALUATING THE PERSPECTIVE -->
+      <section id="sec-perspective" class="briefing-section reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 03</span>
+            <span class="dossier-meta">Critical Assessment</span>
+          </div>
+          <span class="dossier-meta">Condescension vs. Affectionate Satire</span>
+        </div>
+
+        <div>
+          <h2 class="section-heading">Why “Woo People” reads as civic idealism and affection, not snobbery</h2>
+          <p class="section-deck">
+            Explicit statements from Frank, local reception, and book reviews show that his sharp critiques of Greek life and college athletics rest on humor, neighborly solidarity, and pride in student achievement.
+          </p>
+        </div>
+
+        <div class="polarity-grid">
+          <div class="polarity-card">
+            <div>
+              <span class="figure-label">Branch A &middot; Critical Pole</span>
+              <h3 style="font-size: 1.3rem; margin-top: var(--space-xs);">Clear-Eyed Realism</h3>
+            </div>
+            <ul class="polarity-list">
+              <li><span class="index-num">01</span><span><strong>Honest critique of sports culture:</strong> Willingness to question cherished local institutions, including intercollegiate athletics.</span></li>
+              <li><span class="index-num">02</span><span><strong>Skewering of fraternity antics:</strong> Candid reporting on noise, blocked driveways, and weekend property mischief in the Highlands.</span></li>
+              <li><span class="index-num">03</span><span><strong>Driven by civic idealism:</strong> Criticism aimed at helping a pleasant college town become “really, really great.”</span></li>
+            </ul>
+          </div>
+
+          <div class="polarity-card is-humor">
+            <div>
+              <span class="figure-label">Branch B &middot; Empathic Pole</span>
+              <h3 style="font-size: 1.3rem; margin-top: var(--space-xs);">Affectionate Humor</h3>
+            </div>
+            <ul class="polarity-list">
+              <li><span class="index-num">01</span><span><strong>“Mock complaining” frame:</strong> Using exaggerated exasperation for comedic effect rather than genuine hostility.</span></li>
+              <li><span class="index-num">02</span><span><strong>Recognition of student achievement:</strong> Teaching readers to admire undergraduates’ academic and real-world accomplishments.</span></li>
+              <li><span class="index-num">03</span><span><strong>Deep neighborly solidarity:</strong> Shared fraternity-district experiences uniting long-term residents within walking distance of campus.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Evidence Weigher -->
+        <div class="evidence-shell">
+          <div>
+            <span class="figure-label">Interactive Evidence Weigher</span>
+            <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Four Pillars Addressing the “Condescension” Question</h3>
+          </div>
+
+          <div class="evidence-tabs" role="tablist" aria-label="Evidence pillars">
+            <button type="button" class="evidence-btn is-active" role="tab" aria-selected="true" onclick="selectEvidence('humor', this)">
+              <span class="index-num">01</span>
+              <span class="evidence-btn-title">“Mock Complaining” &amp; Humor</span>
+            </button>
+            <button type="button" class="evidence-btn" role="tab" aria-selected="false" onclick="selectEvidence('idealism', this)">
+              <span class="index-num">02</span>
+              <span class="evidence-btn-title">Constructive Civic Idealism</span>
+            </button>
+            <button type="button" class="evidence-btn" role="tab" aria-selected="false" onclick="selectEvidence('solidarity', this)">
+              <span class="index-num">03</span>
+              <span class="evidence-btn-title">Student Appreciation &amp; Solidarity</span>
+            </button>
+            <button type="button" class="evidence-btn" role="tab" aria-selected="false" onclick="selectEvidence('reception', this)">
+              <span class="index-num">04</span>
+              <span class="evidence-btn-title">Public Reception &amp; The Cat Column</span>
+            </button>
+          </div>
+
+          <div class="evidence-stage" id="evidence-stage" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: NEWSLORE & FAKE NEWS -->
+      <section id="sec-newslore" class="briefing-section reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 04</span>
+            <span class="dossier-meta">Academic Scholarship</span>
+          </div>
+          <span class="dossier-meta">Digital Folklore &middot; Media Ethics</span>
+        </div>
+
+        <div>
+          <h2 class="section-heading">Internet “Newslore” and the folkloric anatomy of fake news</h2>
+          <p class="section-deck">
+            Parallel to his State College columns, Frank established a major scholarly track studying how forwarded emails, memes, photoshops, and hoaxes reveal raw public sentiment outside institutional journalism.
+          </p>
+        </div>
+
+        <div class="editorial-split">
+          <div>
+            <h3 style="font-size: 1.3rem; margin-bottom: var(--space-sm);">1. Internet Folklore and “Newslore” (2011)</h3>
+            <p>
+              In his 2011 book <em>Newslore: Contemporary Folklore on the Internet</em> (University Press of Mississippi), Frank defines <strong>newslore</strong> as “folklore that comments on, and is therefore indecipherable without knowledge of, current events.” He argues that forwarded emails, memes, and digitally altered images capture genuine folk attitudes far more candidly than mainstream news outlets, which filter public reactions through family-friendly decorum.
+            </p>
+            <p>
+              Earlier, in a peer-reviewed 2004 study for <em>New Media and Society</em>, Frank examined post-September 11 digitally altered photographs (“photoshops”), applying folklorist Elliott Oring’s “unspeakability” hypothesis to show how electronic folklore vents raw emotions omitted from traditional press coverage.
+            </p>
+          </div>
+
+          <aside class="aside-box" aria-label="Post-9/11 newslore typology">
+            <span class="aside-title">2004 Study: Post-9/11 Digital Photoshops</span>
+            <div class="figure-card" style="padding: var(--space-md);">
+              <span class="tag-chip" style="justify-self: start;">Category A</span>
+              <strong style="margin-top: var(--space-xs);">Newslore of Vengeance</strong>
+              <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">Fantasies of annihilation or humiliation directed at attackers—emotions deemed “unspeakable” in mainstream print journalism.</span>
+            </div>
+            <div class="figure-card" style="padding: var(--space-md);">
+              <span class="tag-chip tag-chip-slate" style="justify-self: start;">Category B</span>
+              <strong style="margin-top: var(--space-xs);">Newslore of Victimization</strong>
+              <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">Expressions of bewilderment regarding fate and chance in the wake of collective trauma.</span>
+            </div>
+          </aside>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div>
+            <h3 style="font-size: 1.3rem; margin-bottom: var(--space-xs);">2. “Caveat Lector: Fake News as Folklore” (2015)</h3>
+            <p>
+              In his 2015 article in the <em>Journal of American Folklore</em>, Frank proposed a three-part taxonomy of fake news—a framework later cited in folkloristic analyses of political viral rumors, such as James I. Deutsch’s work on the 2016 <em>Rogue One</em> film boycott rumors, illustrating a “folk” digital sector operating alongside institutional media.
+            </p>
+          </div>
+
+          <div class="taxonomy-cards">
+            <div class="taxonomy-card">
+              <span class="index-num">01 &middot; MIMICRY</span>
+              <h4 style="font-size: 1.15rem;">Journalistic Style Imitation</h4>
+              <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                Stories written in formal journalistic style deliberately designed to replicate legitimate news organizations.
+              </p>
+            </div>
+            <div class="taxonomy-card">
+              <span class="index-num">02 &middot; COMMERCIAL DECEPTION</span>
+              <h4 style="font-size: 1.15rem;">Disguised Promotional Material</h4>
+              <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                Intentionally false reports generated for promotional purposes—distinct from inadvertent errors made by the mainstream press.
+              </p>
+            </div>
+            <div class="taxonomy-card">
+              <span class="index-num">03 &middot; VERNACULAR PARODY</span>
+              <h4 style="font-size: 1.15rem;">Non-Professional Social Context</h4>
+              <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                Vernacular content created to parody news conventions, satirize political figures, or execute pranks and hoaxes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Taxonomy Diagnostic -->
+          <div class="classifier-box">
+            <div class="timeline-header" style="border-bottom-color: var(--data-context); padding-bottom: var(--space-sm);">
+              <div>
+                <span class="figure-label">Interactive Framework Check</span>
+                <h4 style="font-size: 1.1875rem; margin-top: var(--space-xs);">Apply Frank’s Folkloric Categories</h4>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn" onclick="nextDiagnostic()">Next Example</button>
+              </div>
+            </div>
+
+            <div class="classifier-prompt" id="diagnostic-prompt"></div>
+
+            <div class="btn-group" id="diagnostic-options" role="group" aria-label="Classify example"></div>
+
+            <div id="diagnostic-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: DISCUSSION AGENDA FOR GOOD DAY CAFE -->
+      <section id="sec-cafe" class="briefing-section reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 05</span>
+            <span class="dossier-meta">Conversation Preparation</span>
+          </div>
+          <span class="dossier-meta">Friday, Dec 4, 2026 &middot; Good Day Café</span>
+        </div>
+
+        <div>
+          <h2 class="section-heading">Four discussion threads linking Happy Valley columns to digital folklore</h2>
+          <p class="section-deck">
+            Select cards below to mark priority questions for the Good Day Café conversation—bridging <em>Among the Woo People</em>, media ethics, and contemporary newslore.
+          </p>
+        </div>
+
+        <div class="prompts-grid" id="prompts-grid"></div>
+      </section>
+    </main>
+
+    <footer class="briefing-footer">
+      <p class="footer-explicit">
+        Prepared by David Passmore for Friday, 4 Dec 2026, as background for a discussion with Russell Frank at Good Day Café.
+      </p>
+      <p class="footer-sources">
+        Source basis: Briefing Document summarizing the public columns (<em>Centre Daily Times</em>, <em>StateCollege.com</em>), academic scholarship (<em>New Media and Society</em>, <em>Newslore</em>, <em>Journal of American Folklore</em>), and 2017 essay collection (<em>Among the Woo People</em>, Penn State University Press) of Russell Frank.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const TIMELINE_DATA = [
+      {
+        year: `Pre-1995`,
+        title: `NYC Roots & 20 Years in California`,
+        kind: `journalism`,
+        kindLabel: `Background`,
+        detail: `Born and raised in New York City, Russell Frank spent 20 years in California working as a printer, graduate student, folklorist, reporter, and teacher. He earned a B.A. in Creative Writing and Literature from SUNY Binghamton, an M.A. in Folklore and Mythology from UCLA, and a Ph.D. in Folklore and Folklife from the University of Pennsylvania.`
+      },
+      {
+        year: `1995`,
+        title: `Features Editor, Centre Daily Times`,
+        kind: `journalism`,
+        kindLabel: `Journalism`,
+        detail: `Moved to State College, Pennsylvania (“Happy Valley”) to become features editor for the Centre Daily Times, beginning a 14-year local column run (1995–2009) and settling into the Highlands fraternity district for 16 years.`
+      },
+      {
+        year: `1998`,
+        title: `Penn State Bellisario College Faculty`,
+        kind: `scholarship`,
+        kindLabel: `Teaching`,
+        detail: `Joined the faculty at Pennsylvania State University as Associate Professor of Communications in the Donald P. Bellisario College of Communications, teaching news writing, feature writing, column writing, news media ethics, and the literature of journalism.`
+      },
+      {
+        year: `2004`,
+        title: `Post-9/11 Photoshops Study`,
+        kind: `scholarship`,
+        kindLabel: `Scholarship`,
+        detail: `Published peer-reviewed research in New Media and Society analyzing post-September 11 digitally altered photographs (“photoshops”), categorizing them into “Newslore of Vengeance” and “Newslore of Victimization” through Elliott Oring’s “unspeakability” hypothesis.`
+      },
+      {
+        year: `2009`,
+        title: `Weekly Column Moves to StateCollege.com`,
+        kind: `journalism`,
+        kindLabel: `Journalism`,
+        detail: `Transitioned his weekly Happy Valley community column from the Centre Daily Times to StateCollege.com, contributing to an overall output of roughly 1,100 short essays and columns over 22 years alongside national op-eds and freelance work.`
+      },
+      {
+        year: `2011`,
+        title: `Newslore: Contemporary Folklore on the Internet`,
+        kind: `scholarship`,
+        kindLabel: `Book`,
+        detail: `Published by University Press of Mississippi, defining “newslore” as folklore that comments on—and is indecipherable without knowledge of—current events, showing how forwarded emails, memes, and photoshops reveal unfiltered public sentiment.`
+      },
+      {
+        year: `2012–13`,
+        title: `Fulbright Scholar in Ukraine`,
+        kind: `scholarship`,
+        kindLabel: `Fellowship`,
+        detail: `Completed his first Fulbright Scholar appointment in Ukraine during the 2012–2013 academic year, extending his work at the intersection of journalism, ethics, and cultural storytelling.`
+      },
+      {
+        year: `2015`,
+        title: `“Caveat Lector: Fake News as Folklore”`,
+        kind: `scholarship`,
+        kindLabel: `Scholarship`,
+        detail: `Published in the Journal of American Folklore, introducing a three-part framework classifying fake news into journalistic style imitation, disguised promotional material, and non-professional social parody/hoaxes.`
+      },
+      {
+        year: `Oct 2017`,
+        title: `Among the Woo People Published`,
+        kind: `journalism`,
+        kindLabel: `Book`,
+        detail: `Published by Penn State University Press (Keystone Books series; cover art by Hallie Bateman), compiling nearly 90 of Frank’s best State College columns from 1995–2016 under the subtitle “A Survival Guide for Living in a College Town.”`
+      },
+      {
+        year: `2019–20`,
+        title: `Fulbright Scholar in Greece`,
+        kind: `scholarship`,
+        kindLabel: `Fellowship`,
+        detail: `Served a second Fulbright Scholar term in Greece (2019–2020), continuing international engagement alongside memberships in the NSNC, AFS, IALJS, and ISCLR.`
+      }
+    ];
+
+    const FIELD_THEMES = {
+      antics: {
+        badge: `Highlands Enclave · 16 Years`,
+        heading: `Everyday hazards of living in the fraternity district`,
+        items: [
+          `A neighbor coined “Woo people” for undergraduates walking past at night who would “pierce the nighttime silence with warlike cries,” predominantly yelling “Woooo!”`,
+          `Loud outdoor parties, shirtless young men, and students in skimpy attire sharing the streetscape with permanent family residences.`,
+          `Missing porch furniture, red plastic cups discarded in bushes, and residential driveways blocked by “frat daddies.”`,
+          `A car commandeered and rolled across the street on Halloween night simply because it had been left unlocked in neutral.`
+        ],
+        quote: `“When I read these columns, I guess my fear is that I sound like I’m complaining, but really I got a kick out of it all… I mostly found it funny.”`,
+        attr: `Russell Frank on his “mock complaining” frame`
+      },
+      rituals: {
+        badge: `Civic Rituals · Town & Gown`,
+        heading: `Football crowds, fast-food runs, and local counter-traditions`,
+        items: [
+          `Late-night fast-food runs and rowdy football crowds shaping the seasonal rhythm of State College.`,
+          `Local adult counter-traditions balancing student energy—such as a “Nude Year’s Eve” run organized by an octet of 40-somethings.`,
+          `Walking-distance access to downtown and campus treasured by long-term residents even amid weekend noise.`,
+          `Gradual neighborhood transitions documented across 1995–2016, including Frank’s eventual move from the Highlands to College Heights.`
+        ],
+        quote: `“This is a very pleasant town to live in, but it’s almost really, really great. I try to be clear-eyed in how I write and see the world.”`,
+        attr: `Russell Frank on civic idealism and local critique`
+      },
+      voice: {
+        badge: `Method · Folklore & Reporting`,
+        heading: `“Mock anthropology” meets the wise-guy city boy`,
+        items: [
+          `Draws directly on graduate training in folklore and mythology (UCLA) and folklore and folklife (Penn) to treat undergraduate culture as fieldwork.`,
+          `Adopts a “mock anthropological” stance, narrating as though an observer had “parachuted in among these unknown people… to describe their life ways.”`,
+          `Colleagues and reviewers characterize his persona as a “wise-guy city boy who loves the outdoors,” uniting NYC sharpness with Happy Valley rootedness.`,
+          `Combines a veteran newspaper reporter’s eye for concrete detail with the reflective depth of an academic essayist.`
+        ],
+        quote: `Frank’s columns teach readers not only to be amused by college-kid antics, but also to “appreciate their academic and real-world accomplishments.”`,
+        attr: `Synthesis from local reviews and briefing analysis`
+      }
+    };
+
+    const EVIDENCE_DATA = {
+      humor: {
+        label: `01 · Humor & “Mock Complaining”`,
+        surfaceTitle: `How a surface reader might misread it`,
+        surfaceBody: `Cataloging loud parties, red plastic cups, and blocked driveways across 16 years could look like a grumpy neighbor complaining about college students.`,
+        intentTitle: `What Frank explicitly states and demonstrates`,
+        intentBody: `Frank defines his mode as “mock complaining”—exaggerated irritation used for comedic effect. He emphasizes that survival in a college town requires a sense of humor, noting that anyone demanding total quiet should live on the outskirts rather than beside fraternities.`,
+        quote: `“I mostly found it funny. And I think that’s the attitude you have to go in with.”`
+      },
+      idealism: {
+        label: `02 · Constructive Idealism`,
+        surfaceTitle: `How a surface reader might misread it`,
+        surfaceBody: `Skewering revered Penn State institutions—intercollegiate athletics and Greek life—can appear contrarian or dismissive of Happy Valley pride.`,
+        intentTitle: `What Frank explicitly states and demonstrates`,
+        intentBody: `Frank links his willingness to criticize local sacred cows directly to civic idealism: wanting a pleasant town to become genuinely great. Observers noted that during difficult periods for Penn State and State College, his columns delivered “insight and calming realism” rather than cynicism.`,
+        quote: `“This is a very pleasant town to live in, but it’s almost really, really great. I try to be clear-eyed in how I write and see the world.”`
+      },
+      solidarity: {
+        label: `03 · Appreciation & Solidarity`,
+        surfaceTitle: `How a surface reader might misread it`,
+        surfaceBody: `Labeling undergraduates “Woo people” might sound like reductive “us vs. them” stereotyping from an older faculty member.`,
+        intentTitle: `What Frank explicitly states and demonstrates`,
+        intentBody: `Frank and his Highlands neighbors viewed the students as “essentially harmless,” valued living within walking distance of campus and downtown, and developed strong “solidarity among the neighbors.” His essays pair amusement at student antics with genuine respect for their academic and real-world achievements.`,
+        quote: `Neighborly solidarity in the Highlands coexisted with an appreciation of students as “essentially harmless” and accomplished.`
+      },
+      reception: {
+        label: `04 · Public Reception & The Cat Exception`,
+        surfaceTitle: `Testing community backlash`,
+        surfaceBody: `If the columns were truly condescending toward students or State College residents, local pushback would center on his Highlands and campus essays.`,
+        intentTitle: `What actually happened in Happy Valley`,
+        intentBody: `Townspeople regularly stopped Frank in supermarkets and restaurants to thank him for capturing shared college-town experiences. By Frank’s own account, the most vicious hate mail he ever received was sparked by a satirical column about a cat—not his essays on students or town life.`,
+        quote: `Supermarket and restaurant readers embraced his town-life columns; the fiercest hate mail came from a satirical column about a cat.`
+      }
+    };
+
+    const DIAGNOSTIC_CASES = [
+      {
+        title: `Case 01: Post-9/11 Altered Photographs`,
+        scenario: `Digitally altered images circulated online immediately after September 11 depicting fantasies of retaliation against attackers, alongside images wrestling with fate and chance.`,
+        options: [
+          { id: `vengeance`, label: `Newslore of Vengeance & Victimization` },
+          { id: `promo`, label: `Disguised Promotional Material` },
+          { id: `imitation`, label: `Journalistic Style Imitation` }
+        ],
+        correct: `vengeance`,
+        explanation: `Correct. In his 2004 New Media and Society study, Frank classified post-9/11 photoshops into “Newslore of Vengeance” and “Newslore of Victimization,” applying Elliott Oring’s “unspeakability” hypothesis to explain how digital folklore vents raw feelings omitted by mainstream press decorum.`
+      },
+      {
+        title: `Case 02: Formal News Mimicry`,
+        scenario: `An online article mimics the inverted-pyramid structure, dateline, and neutral tone of a legacy newspaper specifically to pass off a fabricated report as legitimate journalism.`,
+        options: [
+          { id: `imitation`, label: `Journalistic Style Imitation` },
+          { id: `social`, label: `Non-Professional Social Context` },
+          { id: `promo`, label: `Disguised Promotional Material` }
+        ],
+        correct: `imitation`,
+        explanation: `Correct. Under Frank’s 2015 “Caveat Lector” framework (Journal of American Folklore), stories written in formal journalistic style to replicate legitimate news organizations fall under Category 1: Journalistic Style Imitation.`
+      },
+      {
+        title: `Case 03: Commercial Planted Reports`,
+        scenario: `A deceptive article fabricated specifically to promote a product or commercial interest, distinct from an honest reporting error by a traditional newsroom.`,
+        options: [
+          { id: `social`, label: `Non-Professional Social Context` },
+          { id: `promo`, label: `Disguised Promotional Material` },
+          { id: `imitation`, label: `Journalistic Style Imitation` }
+        ],
+        correct: `promo`,
+        explanation: `Correct. Frank’s Category 2 covers intentionally false reports generated for promotional purposes, explicitly distinguishing commercial deception from inadvertent mainstream journalistic mistakes.`
+      },
+      {
+        title: `Case 04: Parody, Satire & Viral Rumors`,
+        scenario: `Vernacular internet content created by non-professionals to parody news conventions, satirize political figures, or stage hoaxes—parallel to viral political rumors like the 2016 Rogue One boycott rumors.`,
+        options: [
+          { id: `promo`, label: `Disguised Promotional Material` },
+          { id: `imitation`, label: `Journalistic Style Imitation` },
+          { id: `social`, label: `Non-Professional Social Context` }
+        ],
+        correct: `social`,
+        explanation: `Correct. Category 3 (Non-Professional Social Context) captures vernacular parody, political satire, pranks, and hoaxes operating in a digital “folk” sector parallel to institutional media—highlighted in James I. Deutsch’s later analysis of the 2016 Rogue One boycott rumors.`
+      }
+    ];
+
+    const CAFE_PROMPTS = [
+      {
+        id: `p1`,
+        num: `01`,
+        tag: `Among the Woo People`,
+        title: `The “Mock Complaining” Tightrope`,
+        body: `How do you keep satirical exasperation—like chronicling Highlands porch thefts and 2 a.m. “Woooo!” cries—sounding affectionate rather than elitist when writing for a local audience that includes both residents and students?`
+      },
+      {
+        id: `p2`,
+        num: `02`,
+        tag: `Town & Gown`,
+        title: `From Highlands to College Heights`,
+        body: `After 16 years in the fraternity district, how did relocating to College Heights—and watching State College evolve from 1995 to 2016—shift your ethnographic vantage point on Happy Valley?`
+      },
+      {
+        id: `p3`,
+        num: `03`,
+        tag: `Newslore & Ethics`,
+        title: `Oring’s “Unspeakability” in Today’s Feeds`,
+        body: `In 2004 and 2011, forwarded emails and photoshops vented feelings mainstream newspapers omitted. When folkloric memes and institutional news now share the exact same social feeds, what happens to the boundary between “folk” newslore and press decorum?`
+      },
+      {
+        id: `p4`,
+        num: `04`,
+        tag: `Caveat Lector`,
+        title: `Three Categories of Fake News, Ten+ Years On`,
+        body: `Looking back at your 2015 Journal of American Folklore taxonomy (style imitation, disguised promotion, vernacular parody), which category has proved hardest for readers—and journalism students—to spot reliably?`
+      }
+    ];
+
+    let activeFilter = `all`;
+    let selectedTimelineIndex = 0;
+    let activeDiagnosticIndex = 0;
+    const flaggedPrompts = {};
+
+    function filterTimeline(kind, btn) {
+      activeFilter = kind;
+      const buttons = document.querySelectorAll(`[data-tl-filter]`);
+      buttons.forEach(function (b) {
+        b.classList.remove(`is-active`);
+      });
+      if (btn) btn.classList.add(`is-active`);
+      selectedTimelineIndex = 0;
+      renderTimeline();
+    }
+
+    function selectTimelineItem(idx) {
+      selectedTimelineIndex = idx;
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const listEl = document.getElementById(`timeline-list`);
+      const detailEl = document.getElementById(`timeline-detail`);
+      if (!listEl || !detailEl) return;
+
+      const filtered = TIMELINE_DATA.filter(function (item) {
+        return activeFilter === `all` || item.kind === activeFilter;
+      });
+
+      if (selectedTimelineIndex >= filtered.length) {
+        selectedTimelineIndex = 0;
+      }
+
+      listEl.innerHTML = filtered.map(function (item, i) {
+        const selectedClass = i === selectedTimelineIndex ? ` is-selected` : ``;
+        return `<button type="button" class="timeline-item${selectedClass}" role="option" aria-selected="${i === selectedTimelineIndex}" onclick="selectTimelineItem(${i})">
+          <span class="tl-year">${item.year}</span>
+          <span class="tl-title">${item.title}</span>
+          <span class="tl-kind">${item.kindLabel}</span>
+        </button>`;
+      }).join(``);
+
+      const current = filtered[selectedTimelineIndex];
+      if (current) {
+        detailEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="dossier-meta">${current.year}</span>
+            <span class="tag-chip tag-chip-slate">${current.kindLabel}</span>
+          </div>
+          <h4 style="font-size:1.25rem; margin-top:var(--space-xs);">${current.title}</h4>
+          <p style="font-size:0.95rem; color:var(--on-surface);">${current.detail}</p>
+        `;
+      }
+    }
+
+    function selectFieldTheme(key, btn) {
+      const container = btn ? btn.parentElement : null;
+      if (container) {
+        container.querySelectorAll(`.btn`).forEach(function (b) {
+          b.classList.remove(`is-active`);
+        });
+      }
+      if (btn) btn.classList.add(`is-active`);
+
+      const data = FIELD_THEMES[key];
+      const panel = document.getElementById(`field-panel`);
+      if (!data || !panel) return;
+
+      const listItems = data.items.map(function (text) {
+        return `<li>${text}</li>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div style="display:grid; gap:var(--space-md);">
+          <div>
+            <span class="tag-chip">${data.badge}</span>
+            <h4 style="font-size:1.25rem; margin-top:var(--space-sm);">${data.heading}</h4>
+          </div>
+          <ul class="field-list">${listItems}</ul>
+        </div>
+        <div class="quote-card">
+          <p class="quote-text">${data.quote}</p>
+          <span class="quote-attr">${data.attr}</span>
+        </div>
+      `;
+    }
+
+    function selectEvidence(key, btn) {
+      const container = btn ? btn.parentElement : null;
+      if (container) {
+        container.querySelectorAll(`.evidence-btn`).forEach(function (b) {
+          b.classList.remove(`is-active`);
+          b.setAttribute(`aria-selected`, `false`);
+        });
+      }
+      if (btn) {
+        btn.classList.add(`is-active`);
+        btn.setAttribute(`aria-selected`, `true`);
+      }
+
+      const item = EVIDENCE_DATA[key];
+      const stage = document.getElementById(`evidence-stage`);
+      if (!item || !stage) return;
+
+      stage.innerHTML = `
+        <div class="contrast-pane">
+          <span class="figure-label">Potential Misreading</span>
+          <h4 style="font-size:1.125rem;">${item.surfaceTitle}</h4>
+          <p style="font-size:0.9375rem; color:var(--on-surface-variant);">${item.surfaceBody}</p>
+        </div>
+        <div class="contrast-pane is-intent">
+          <span class="figure-label" style="color:var(--secondary);">Source Evidence · ${item.label}</span>
+          <h4 style="font-size:1.125rem;">${item.intentTitle}</h4>
+          <p style="font-size:0.9375rem;">${item.intentBody}</p>
+          <p style="font-family:var(--font-headline); font-style:italic; font-size:0.95rem; color:var(--secondary); margin-top:var(--space-xs);">${item.quote}</p>
+        </div>
+      `;
+    }
+
+    function renderDiagnostic() {
+      const promptEl = document.getElementById(`diagnostic-prompt`);
+      const optionsEl = document.getElementById(`diagnostic-options`);
+      const feedbackEl = document.getElementById(`diagnostic-feedback`);
+      if (!promptEl || !optionsEl || !feedbackEl) return;
+
+      const c = DIAGNOSTIC_CASES[activeDiagnosticIndex];
+      promptEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="index-num">${c.title}</span>
+          <span class="dossier-meta">${activeDiagnosticIndex + 1} of ${DIAGNOSTIC_CASES.length}</span>
+        </div>
+        <p style="font-size:0.95rem; margin-top:var(--space-xs);">${c.scenario}</p>
+      `;
+
+      optionsEl.innerHTML = c.options.map(function (opt) {
+        return `<button type="button" class="btn" onclick="checkDiagnostic('${opt.id}', this)">${opt.label}</button>`;
+      }).join(``);
+
+      feedbackEl.innerHTML = `<span class="dossier-meta">Select the matching category from Frank’s folklore research.</span>`;
+      feedbackEl.className = ``;
+    }
+
+    function checkDiagnostic(chosenId, btn) {
+      const c = DIAGNOSTIC_CASES[activeDiagnosticIndex];
+      const feedbackEl = document.getElementById(`diagnostic-feedback`);
+      const optionsEl = document.getElementById(`diagnostic-options`);
+      if (!c || !feedbackEl || !optionsEl) return;
+
+      optionsEl.querySelectorAll(`.btn`).forEach(function (b) {
+        b.classList.remove(`is-active`);
+      });
+      if (btn) btn.classList.add(`is-active`);
+
+      if (chosenId === c.correct) {
+        feedbackEl.className = `classifier-feedback is-correct`;
+        feedbackEl.innerHTML = `<strong style="color:var(--positive);">Match confirmed.</strong> ${c.explanation}`;
+      } else {
+        feedbackEl.className = `classifier-feedback is-review`;
+        feedbackEl.innerHTML = `<strong style="color:var(--warning);">Compare categories.</strong> That choice describes a different branch of Frank’s work. Try another option or review the three definitions above.`;
+      }
+    }
+
+    function nextDiagnostic() {
+      activeDiagnosticIndex = (activeDiagnosticIndex + 1) % DIAGNOSTIC_CASES.length;
+      renderDiagnostic();
+    }
+
+    function togglePrompt(id) {
+      flaggedPrompts[id] = !flaggedPrompts[id];
+      renderPrompts();
+    }
+
+    function renderPrompts() {
+      const grid = document.getElementById(`prompts-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = CAFE_PROMPTS.map(function (p) {
+        const isFlagged = Boolean(flaggedPrompts[p.id]);
+        const cls = isFlagged ? `prompt-card is-flagged` : `prompt-card`;
+        const statusText = isFlagged ? `Priority Topic` : `Mark for Café`;
+        return `<button type="button" class="${cls}" aria-pressed="${isFlagged}" onclick="togglePrompt('${p.id}')">
+          <div class="prompt-card-head">
+            <span class="index-num">${p.num} &middot; ${p.tag}</span>
+            <span class="flag-status">${statusText}</span>
+          </div>
+          <h3 style="font-size:1.15rem;">${p.title}</h3>
+          <p style="font-size:0.9375rem; color:var(--on-surface-variant);">${p.body}</p>
+        </button>`;
+      }).join(``);
+    }
+
+    function initScrollReveal() {
+      const targets = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        targets.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      targets.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderTimeline();
+      selectFieldTheme(`antics`, document.querySelector(`#sec-woo-people .btn-group .btn`));
+      selectEvidence(`humor`, document.querySelector(`#sec-perspective .evidence-btn`));
+      renderDiagnostic();
+      renderPrompts();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
