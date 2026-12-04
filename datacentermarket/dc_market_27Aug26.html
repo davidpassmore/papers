@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U.S. Data Center Market Ecosystem & Infrastructure Infographic</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #121318;
+      color: #f8fafc;
+    }
+    .gradient-border {
+      position: relative;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, #1c1d24, #121318);
+    }
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 0.8rem;
+      padding: 1px;
+      background: linear-gradient(135deg, #991b1b, #d97706, #7f1d1d);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glass-panel {
+      background: rgba(28, 29, 36, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(153, 27, 27, 0.3);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121318;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7f1d1d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #991b1b;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-red-950/60 px-6 py-4 mb-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-gradient-to-tr from-red-900 to-amber-600 p-2.5 rounded-xl shadow-lg shadow-red-950/50">
+          <i class="fa-solid fa-server text-amber-100 text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            U.S. Data Center Market Architecture
+            <span class="text-xs bg-red-950/80 text-amber-400 border border-red-800/60 px-2 py-0.5 rounded-full font-medium">Information Report</span>
+          </h1>
+          <div class="text-xs font-semibold text-amber-300 flex items-center gap-1.5 mt-0.5">
+            <i class="fa-solid fa-user-pen text-amber-400"></i> By David L. Passmore • <a href="https://davidpassmore.net" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline hover:text-amber-300">https://davidpassmore.net</a>
+          </div>
+          <div class="text-xs text-slate-400 italic mt-0.5">
+            Based on my current understanding of information; more to come.
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Control (Print Only) -->
+      <div>
+        <button onclick="window.print()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-red-900 hover:bg-red-800 text-amber-100 border border-amber-500/30 shadow-lg shadow-red-950/50 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-download"></i> Export / Print
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+
+    <!-- KPI Metric Highlights -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-panel p-5 rounded-2xl border border-red-900/30 transition-all group hover:border-amber-500/50">
+        <div class="flex justify-between items-start mb-2">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">U.S. Data Center Energy (2023)</span>
+          <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400 group-hover:bg-amber-600 group-hover:text-white transition-all">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+        </div>
+        <div class="text-3xl font-extrabold text-white mb-1">
+          176 <span class="text-lg font-normal text-slate-400">TWh</span>
+        </div>
+        <p class="text-xs text-slate-400">
+          ~4.4% of total U.S. electricity consumption
+        </p>
+      </div>
+
+      <div class="glass-panel p-5 rounded-2xl border border-red-900/30 transition-all group hover:border-red-500/50">
+        <div class="flex justify-between items-start mb-2">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Hyperscaler Capex (2026E)</span>
+          <div class="p-2 rounded-lg bg-red-500/10 text-red-400 group-hover:bg-red-700 group-hover:text-white transition-all">
+            <i class="fa-solid fa-sack-dollar"></i>
+          </div>
+        </div>
+        <div class="text-3xl font-extrabold text-white mb-1">
+          $697 <span class="text-lg font-normal text-slate-400">Billion</span>
+        </div>
+        <p class="text-xs text-slate-400">Top 5 U.S. hyperscalers (J.P. Morgan estimate)</p>
+      </div>
+
+      <div class="glass-panel p-5 rounded-2xl border border-red-900/30 transition-all group hover:border-orange-500/50">
+        <div class="flex justify-between items-start mb-2">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Electrical Equipment Demand</span>
+          <div class="p-2 rounded-lg bg-orange-500/10 text-orange-400 group-hover:bg-orange-600 group-hover:text-white transition-all">
+            <i class="fa-solid fa-industry"></i>
+          </div>
+        </div>
+        <div class="text-3xl font-extrabold text-white mb-1">
+          $66 <span class="text-lg font-normal text-slate-400">B (2030E)</span>
+        </div>
+        <p class="text-xs text-slate-400">Up from $33B in 2025 (Wood Mackenzie)</p>
+      </div>
+
+      <div class="glass-panel p-5 rounded-2xl border border-red-900/30 transition-all group hover:border-sky-500/50">
+        <div class="flex justify-between items-start mb-2">
+          <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">Direct Water Consumption</span>
+          <div class="p-2 rounded-lg bg-sky-500/10 text-sky-400 group-hover:bg-sky-600 group-hover:text-white transition-all">
+            <i class="fa-solid fa-droplet"></i>
+          </div>
+        </div>
+        <div class="text-3xl font-extrabold text-white mb-1">
+          17 <span class="text-lg font-normal text-slate-400">B Gal</span>
+        </div>
+        <comment-tag id="2"><p class="text-xs text-slate-400">Direct annual water use for evaporative cooling</p></comment-tag id="2" text="Clarify cooling mechanics and context: 'Direct annual water consumed primarily for evaporative cooling towers and makeup loops (~17B gallons/yr).'" type="suggestion">
+      </div>
+    </section>
+
+    <!-- System Boundary Flowchart -->
+    <section class="gradient-border p-6 sm:p-8">
+      <div class="mb-6 flex flex-col md:flex-row justify-between md:items-center gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-diagram-project text-amber-400"></i>
+            <span>Data Center Value Chain & System Boundary</span>
+          </h2>
+          <p class="text-sm text-slate-400">From upstream physical and financial capital inputs to deliverable compute capacity</p>
+        </div>
+        <div class="text-xs text-amber-300 bg-red-950/80 px-3 py-1.5 rounded-lg border border-red-800/60">
+          <i class="fa-solid fa-sitemap text-amber-400 mr-1"></i> System Architecture
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+        <!-- Arrow connectors for desktop -->
+        <div class="hidden md:block absolute top-1/2 left-[31%] -translate-y-1/2 text-amber-500/50 text-2xl">
+          <i class="fa-solid fa-chevron-right"></i>
+        </div>
+        <div class="hidden md:block absolute top-1/2 left-[65%] -translate-y-1/2 text-red-500/50 text-2xl">
+          <i class="fa-solid fa-chevron-right"></i>
+        </div>
+
+        <!-- Stage 1: Primary Inputs -->
+        <div class="bg-slate-900/90 p-5 rounded-xl border border-red-900/40">
+          <div class="flex items-center gap-2 text-xs font-semibold text-amber-400 uppercase mb-3">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span> Upstream Inputs
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">1. Physical & Capital Resources</h3>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400 text-[10px]"></i> <span>Land, Permitting & Tax Incentives</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400 text-[10px]"></i> <span>Power Grid Connection & Fuel Logistics</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400 text-[10px]"></i> <span>Water & Wastewater Rights</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400 text-[10px]"></i> <span>Civil Construction & Structural Steel</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400 text-[10px]"></i> <span>Advanced Silicon, Memory & Optics</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400 text-[10px]"></i> <span>Fiber Backbones & IX Connections</span></li>
+          </ul>
+        </div>
+
+        <!-- Stage 2: Processing Facility -->
+        <div class="bg-slate-900/90 p-5 rounded-xl border border-red-900/40">
+          <div class="flex items-center gap-2 text-xs font-semibold text-red-400 uppercase mb-3">
+            <span class="w-2 h-2 rounded-full bg-red-400"></span> Infrastructure Integration
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">2. Operating Data Center Facility</h3>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-bolt text-red-400 text-[10px]"></i> <span>Substations, Transformers & Switchgear</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-bolt text-red-400 text-[10px]"></i> <span>UPS, Battery Storage & Generators</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-bolt text-red-400 text-[10px]"></i> <span>Liquid Cooling & Chilled Water Loops</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-bolt text-red-400 text-[10px]"></i> <span>High-Density Rack Architecture</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-bolt text-red-400 text-[10px]"></i> <span>Uptime Tier Infrastructure (I - IV)</span></li>
+          </ul>
+        </div>
+
+        <!-- Stage 3: Output Services -->
+        <div class="bg-slate-900/90 p-5 rounded-xl border border-red-900/40">
+          <div class="flex items-center gap-2 text-xs font-semibold text-sky-400 uppercase mb-3">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span> Output Products
+          </div>
+          <comment-tag id="1"><h3 class="text-lg font-bold text-white mb-3">3. Digital Compute Capacity</h3></comment-tag id="1" text="Add industry-standard measurement unit to the title, e.g., '3. Digital Compute Capacity (MW of IT Load)'. In data center physical product markets, capacity is primarily quantified and leased in Megawatts (MW) of energized IT load." type="suggestion">
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-cloud text-sky-400 text-[10px]"></i> <span>AI & HPC Acceleration Clusters</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-cloud text-sky-400 text-[10px]"></i> <span>Hyperscale & Public Cloud Hosting</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-cloud text-sky-400 text-[10px]"></i> <span>Colocation & Managed Floor Space</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-cloud text-sky-400 text-[10px]"></i> <span>Enterprise Private Cloud Storage</span></li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-cloud text-sky-400 text-[10px]"></i> <span>Low-Latency Edge Compute Nodes</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Physical Commodity & Equipment Markets -->
+    <section>
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-amber-400"></i>
+            <span>Physical Product Market Breakdown</span>
+          </h2>
+          <p class="text-sm text-slate-400">Key physical input layers, core components, key suppliers, and critical bottlenecks</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto glass-panel rounded-2xl border border-red-900/40">
+        <table class="w-full text-left text-xs text-slate-300">
+          <thead class="bg-red-950/80 text-amber-300 uppercase text-[10px] tracking-wider border-b border-red-900/50">
+            <tr>
+              <th class="p-4">Market Layer</th>
+              <th class="p-4">Products Purchased</th>
+              <th class="p-4">Principal Suppliers / Sources</th>
+              <th class="p-4">Strategic Importance & Constraints</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-red-900/30 font-medium">
+            <tr class="hover:bg-red-950/20 transition-colors">
+              <td class="p-4 font-bold text-amber-400 flex items-center gap-2">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Land & Development</span>
+              </td>
+              <td class="p-4">Zoned acreage, easements, rights-of-way, greenfield/brownfield sites</td>
+              <td class="p-4">Landowners, industrial developers, economic development authorities</td>
+              <td class="p-4 text-slate-400">Power access is now the binding constraint for site selection. Tax incentives shape region preference.</td>
+            </tr>
+            <tr class="hover:bg-red-950/20 transition-colors">
+              <td class="p-4 font-bold text-orange-400 flex items-center gap-2">
+                <i class="fa-solid fa-building-shield"></i>
+                <span>Civil Construction</span>
+              </td>
+              <td class="p-4">Earthworks, concrete, structural steel, precast panels, security shells</td>
+              <td class="p-4">General contractors, specialty sub-contractors, steel fabricators</td>
+              <td class="p-4 text-slate-400">Produces hardened shells. Steel, copper, and cement prices drive initial capex variance.</td>
+            </tr>
+            <tr class="hover:bg-red-950/20 transition-colors">
+              <td class="p-4 font-bold text-red-400 flex items-center gap-2">
+                <i class="fa-solid fa-plug"></i>
+                <span>Electrical Interconnection</span>
+              </td>
+              <td class="p-4">Substations, transmission lines, transformers, switchgear, breakers</td>
+              <td class="p-4">Regulated utilities, transmission owners, transformer/switchgear OEMs</td>
+              <td class="p-4 text-slate-400">Severe supply constraints. Lead times for large power transformers exceed 2-4 years.</td>
+            </tr>
+            <tr class="hover:bg-red-950/20 transition-colors">
+              <td class="p-4 font-bold text-amber-500 flex items-center gap-2">
+                <i class="fa-solid fa-car-battery"></i>
+                <span>Facility Power Train</span>
+              </td>
+              <td class="p-4">UPS systems, batteries, PDUs, backup diesel/gas generators, turbines</td>
+              <td class="p-4">Electrical OEMs (Schneider, Eaton, Vertiv), generator vendors, gas utilities</td>
+              <td class="p-4 text-slate-400">Converts grid power into continuous, conditioned IT power. Essential for 99.999% uptime.</td>
+            </tr>
+            <tr class="hover:bg-red-950/20 transition-colors">
+              <td class="p-4 font-bold text-sky-400 flex items-center gap-2">
+                <i class="fa-solid fa-snowflake"></i>
+                <span>Cooling & Thermal Management</span>
+              </td>
+              <td class="p-4">Chillers, CRAH/CRAC, liquid cooling distribution units (CDUs), cold plates</td>
+              <td class="p-4">HVAC suppliers, industrial pump/valve makers, liquid cooling specialists</td>
+              <td class="p-4 text-slate-400">AI high-density racks require liquid cooling; thermal systems account for up to 40% of electricity.</td>
+            </tr>
+            <tr class="hover:bg-red-950/20 transition-colors">
+              <td class="p-4 font-bold text-red-300 flex items-center gap-2">
+                <i class="fa-solid fa-microchip"></i>
+                <span>IT Compute & Accelerators</span>
+              </td>
+              <comment-tag id="4"><td class="p-4">Servers, GPUs, CPUs, motherboards, High-Bandwidth Memory (HBM), SSDs</td></comment-tag id="4" text="Add Data Processing Units (DPUs) and custom AI accelerators (ASICs): 'Servers, GPUs, CPUs, DPUs, ASICs, motherboards, High-Bandwidth Memory (HBM), SSDs'. DPUs and specialized silicon are now core components in AI cluster architectures." type="suggestion">
+              <td class="p-4">NVIDIA, AMD, Intel, TSMC, ODM server builders, memory vendors</td>
+              <td class="p-4 text-slate-400">The core engine. Dependent on global semiconductor packaging and foundry capacity.</td>
+            </tr>
+            <tr class="hover:bg-red-950/20 transition-colors">
+              <td class="p-4 font-bold text-emerald-400 flex items-center gap-2">
+                <i class="fa-solid fa-network-wired"></i>
+                <span>Network Fabric & Optics</span>
+              </td>
+              <td class="p-4">Routers, switches, optical transceivers, fiber optic cables, subsea pipes</td>
+              <td class="p-4">Cisco, Arista, telecom carriers, fiber network operators, optical vendors</td>
+              <td class="p-4 text-slate-400">Provides ultra-low latency interconnectivity between AI clusters, edge nodes, and cloud users.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Visual Charts: Resource Markets & Energy Mix -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Energy Mix Chart -->
+      <div class="glass-panel p-6 rounded-2xl border border-red-900/40 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-charging-station text-amber-400"></i>
+                <span>U.S. Data Center Power Generation Mix</span>
+              </h3>
+              <p class="text-xs text-slate-400">Estimated primary fuel sources supplying data center load</p>
+            </div>
+            <span class="text-[10px] bg-red-950 text-amber-300 px-2 py-1 rounded border border-red-900/60">IEA Estimate</span>
+          </div>
+          <div class="h-60 relative flex items-center justify-center">
+            <canvas id="energyChart"></canvas>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-red-900/30 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm bg-amber-600"></span>
+            <span class="text-slate-300">Natural Gas (~40%)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm bg-teal-600"></span>
+            <span class="text-slate-300">Renewables (~24%)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm bg-red-700"></span>
+            <span class="text-slate-300">Nuclear (~20%)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm bg-slate-600"></span>
+            <span class="text-slate-300">Coal (~15%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Water Footprint Dual Comparison -->
+      <div class="glass-panel p-6 rounded-2xl border border-red-900/40 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-faucet-drip text-sky-400"></i>
+                <span>Water Resource Dual-Impact Model</span>
+              </h3>
+              <p class="text-xs text-slate-400">Direct on-site cooling vs. upstream thermoelectric generation use</p>
+            </div>
+            <span class="text-[10px] bg-red-950 text-amber-300 px-2 py-1 rounded border border-red-900/60">LBNL / CRS</span>
+          </div>
+
+          <div class="space-y-4 my-6">
+            <!-- Direct Use -->
+            <div class="bg-slate-900/90 p-4 rounded-xl border border-red-900/30">
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold text-sky-400">Direct Water Consumption (On-Site)</span>
+                <span class="font-bold text-white">~17 Billion Gallons / yr</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-sky-400 h-full rounded-full" style="width: 20%"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-2">
+                Used primarily in cooling towers, evaporative chillers, and closed-loop makeup water.
+              </p>
+            </div>
+
+            <!-- Indirect Use -->
+            <div class="bg-slate-900/90 p-4 rounded-xl border border-red-900/30">
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold text-amber-400">Indirect Water Footprint (Off-Site Power)</span>
+                <comment-tag id="3"><span class="font-bold text-white">~800 Billion Liters / yr</span></comment-tag id="3" text="Include gallon conversion for direct side-by-side comparison: '~800 Billion Liters (~211 Billion Gallons) / yr'. Adding US customary units highlights that indirect power-generation water consumption is over 12x larger than direct on-site cooling water use." type="suggestion">
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div class="bg-amber-600 h-full rounded-full" style="width: 85%"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-2">
+                Consumed upstream by regional power generation plants supplying grid electricity to facilities.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 bg-red-950/40 border border-red-800/40 rounded-xl text-xs text-amber-200/90 flex items-center gap-2">
+          <i class="fa-solid fa-circle-info text-amber-400"></i>
+          <span>Air cooling and closed-loop liquid systems reduce direct water use, but indirect energy footprint remains high.</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Financial Ecosystem Matrix -->
+    <section class="gradient-border p-6 sm:p-8">
+      <div class="mb-6">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-coins text-amber-400"></i>
+          <span>Financial Resource & Product Market Matrix</span>
+        </h2>
+        <p class="text-sm text-slate-400">How capital flows from origin sources into specialized digital infrastructure debt & equity instruments</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Capital Sources -->
+        <div class="bg-slate-900/90 p-5 rounded-xl border border-red-900/40">
+          <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-vault"></i> Financial Resource Market (Capital Sources)
+          </h3>
+          <div class="space-y-3">
+            <div class="p-3 bg-slate-800/80 rounded-lg border border-red-900/30">
+              <comment-tag id="5"><div class="font-semibold text-white text-xs">Hyperscaler Capex</div></comment-tag id="5" text="Expand title to 'Hyperscaler Capex & Turnkey Builds' to reflect how tech giants directly finance both shell construction and long-term power purchase agreements." type="suggestion">
+              <div class="text-[11px] text-slate-400">Microsoft, Amazon, Google, Meta funding massive balance-sheet investments for AI infrastructure.</div>
+            </div>
+            <div class="p-3 bg-slate-800/80 rounded-lg border border-red-900/30">
+              <div class="font-semibold text-white text-xs">Private Equity & Digital Infra Funds</div>
+              <div class="text-[11px] text-slate-400">Sponsors like DigitalBridge, Blackstone providing patient equity for multi-year greenfield builds.</div>
+            </div>
+            <div class="p-3 bg-slate-800/80 rounded-lg border border-red-900/30">
+              <div class="font-semibold text-white text-xs">Private Credit Funds</div>
+              <div class="text-[11px] text-slate-400">Blue Owl, Blackstone offering flexible, higher-yielding debt tailored to specialized project timelines.</div>
+            </div>
+            <div class="p-3 bg-slate-800/80 rounded-lg border border-red-900/30">
+              <div class="font-semibold text-white text-xs">Institutional Investors</div>
+              <div class="text-[11px] text-slate-400">Pension funds and insurers seeking long-term, inflation-protected infrastructure yields.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial Products -->
+        <div class="bg-slate-900/90 p-5 rounded-xl border border-red-900/40">
+          <h3 class="text-sm font-bold text-red-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-file-contract"></i> Financial Product Market (Instruments)
+          </h3>
+          <div class="space-y-3">
+            <div class="p-3 bg-slate-800/80 rounded-lg border border-red-900/30">
+              <div class="font-semibold text-white text-xs">Asset-Backed Securities (ABS)</div>
+              <div class="text-[11px] text-slate-400">Securitizing lease payments from hyperscalers into master trusts; record issuance in 2025.</div>
+            </div>
+            <div class="p-3 bg-slate-800/80 rounded-lg border border-red-900/30">
+              <div class="font-semibold text-white text-xs">Data Center REITs</div>
+              <div class="text-[11px] text-slate-400">Public equity vehicles (Equinix, Digital Realty) providing liquid exposure and dividend yield.</div>
+            </div>
+            <div class="p-3 bg-slate-800/80 rounded-lg border border-red-900/30">
+              <div class="font-semibold text-white text-xs">Green Bonds & Sustainable Debt</div>
+              <div class="text-[11px] text-slate-400">Funding renewable energy integration, energy efficiency upgrades, and water recycling projects.</div>
+            </div>
+            <div class="p-3 bg-slate-800/80 rounded-lg border border-red-900/30">
+              <div class="font-semibold text-white text-xs">Project Finance & Construction Loans</div>
+              <div class="text-[11px] text-slate-400">Limited-recourse debt underwritten against long-term triple-net leases (up to 95% LTC).</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Geographic Sourcing & Strategic Supply Chain -->
+    <section class="glass-panel p-6 rounded-2xl border border-red-900/40">
+      <div class="mb-6">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-earth-americas text-amber-400"></i>
+          <span>Supply-Chain Geographic Sourcing Profile</span>
+        </h2>
+        <p class="text-sm text-slate-400">Domestic physical footprints vs. globally concentrated semiconductor dependencies</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-slate-900/90 p-4 rounded-xl border border-red-900/30">
+          <div class="text-xs font-semibold text-amber-400 uppercase mb-1">Local / Regional Market</div>
+          <div class="text-sm font-bold text-white mb-2">Land, Permitting & Utilities</div>
+          <p class="text-xs text-slate-400">
+            Controlled by municipalities, state utility commissions, and local real estate markets. Concrete and aggregate are regional due to freight costs.
+          </p>
+        </div>
+
+        <div class="bg-slate-900/90 p-4 rounded-xl border border-red-900/30">
+          <div class="text-xs font-semibold text-red-400 uppercase mb-1">National / Regional Grid</div>
+          <div class="text-sm font-bold text-white mb-2">Heavy Electrical Equipment</div>
+          <p class="text-xs text-slate-400">
+            Steel, copper cables, large transformers, and switchgear suffer multi-year delivery lead times across North American manufacturing lines.
+          </p>
+        </div>
+
+        <div class="bg-slate-900/90 p-4 rounded-xl border border-red-900/30">
+          <div class="text-xs font-semibold text-orange-400 uppercase mb-1">Globally Concentrated</div>
+          <div class="text-sm font-bold text-white mb-2">Semiconductors & Optics</div>
+          <p class="text-xs text-slate-400">
+            Advanced GPU silicon, high-bandwidth memory (HBM), and advanced packaging rely heavily on East Asian supply chains and specialized foundries.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-red-900/40 text-center text-xs text-slate-500 space-y-1">
+    <p>Data Center Architecture Information Briefing • Created from Federal & Industry Research Data (CRS, EIA, IEA, LBNL)</p>
+    <p class="text-[11px] text-slate-400 font-medium">David L. Passmore • <a href="https://davidpassmore.net" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">https://davidpassmore.net</a> • August 27, 2026</p>
+  </footer>
+
+  <script>
+    // Initialize Energy Mix Doughnut Chart with Homestead Palette
+    document.addEventListener('DOMContentLoaded', function() {
+      const ctx = document.getElementById('energyChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Natural Gas', 'Renewables', 'Nuclear', 'Coal'],
+          datasets: [{
+            data: [40, 24, 20, 15],
+            backgroundColor: [
+              '#d97706', // Natural Gas (Industrial Amber Gold)
+              '#0d9488', // Renewables (River Teal)
+              '#b91c1c', // Nuclear (Homestead Crimson)
+              '#475569'  // Coal (Iron Charcoal)
+            ],
+            borderWidth: 2,
+            borderColor: '#121318'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return ' ' + context.label + ': ~' + context.raw + '%';
+                }
+              }
+            }
+          },
+          cutout: '70%'
+        }
+      });
+    });
+  </script>
+</body>
+</html>
